@@ -34,6 +34,11 @@ A story shelf for the kids on the iPad. Stories play in natural Kokoro voices, e
 - Unverified: **nobody has listened to any of the 26 new narrations** (no listening possible here); the 11 new sound effects and 2 new tunes (synthesized, only checked for errors); the iPad voice for Korean, Dutch, Danish and Aussie English (headless has no voices); real iPad Safari; the 4 iPad-voice versions have no recorded audio at all.
 - Known weak spots: Italian (two voices) and French (one voice) share voices between characters; Hindi and Portuguese untried by a native ear; the new stories are short (12 to 14 lines).
 
+## Private voice clone (2026-12-01)
+- Chatterbox (CPU, private, `tools/clone_voice.py`, skill `.claude/skills/voice-clone/`): one clone of the owner's voice narrated *The Lion and the Mouse* (13 lines, about 95 s). Owner says it sounds like them, a little raspy. Audio lives in `private/`, not committed.
+- Unverified: no similarity score, no iPad check, no side-by-side with the Kokoro narration.
+- Zero-shot: more recordings do not add up to a training percentage (see `notes/progress_2026-12-01.md`).
+
 ## Next steps
 1. Jimmy listens to the new narrations and answers `convo/convo v0.6.md`, `v0.5.md` and `v0.4.md`.
 2. Turn on GitHub Pages; give the fisherman a cast; 0.5 database.
