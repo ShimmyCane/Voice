@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice compare</title>
+<style>
+  :root {
+    --ink: #22201c;
+    --paper: #fbf8f1;
+    --card: #ffffff;
+    --line: #22201c;
+    --accent: #f2c6b6;
+    --accent2: #bfe3d0;
+    --muted: #6b665c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink: #f1ede4;
+      --paper: #1d1b18;
+      --card: #2a2722;
+      --line: #f1ede4;
+      --accent: #6b4a40;
+      --accent2: #2f5a48;
+      --muted: #b3ad9f;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ink: #f1ede4;
+    --paper: #1d1b18;
+    --card: #2a2722;
+    --line: #f1ede4;
+    --accent: #6b4a40;
+    --accent2: #2f5a48;
+    --muted: #b3ad9f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 8px; }
+  p.lead { color: var(--muted); margin: 0 0 16px; }
+  .card {
+    background: var(--card);
+    border: 3px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 5px 5px 0 var(--line);
+    padding: 14px 16px;
+    margin: 0 0 16px;
+  }
+  .card h3 { margin: 0 0 4px; font-size: 1.05rem; }
+  .tag {
+    display: inline-block;
+    font-size: .8rem;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    padding: 0 8px;
+    margin-right: 4px;
+    background: var(--accent2);
+  }
+  .tag.open { background: var(--accent); }
+  .links a {
+    display: inline-block;
+    margin: 6px 8px 0 0;
+    padding: 8px 12px;
+    min-height: 44px;
+    line-height: 28px;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    color: var(--ink);
+    text-decoration: none;
+    background: var(--paper);
+  }
+  .links a:active { transform: translate(2px, 2px); }
+  .note { color: var(--muted); font-size: .9rem; margin: 6px 0 0; }
+  .mine { margin-top: 8px; }
+  .mine audio { width: 100%; margin-top: 6px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .toolbar input {
+    flex: 1 1 220px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 3px solid var(--line);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+  }
+  code { font-size: .9em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Voice compare</h1>
+  <p class="lead">Vendor demos, open models, and your own recordings, side by side. Links open the official pages; nothing here is hosted or copied from the vendors.</p>
+
+  <div class="toolbar">
+    <input id="filter" type="search" placeholder="Filter: cloning, open, emotion, Chinese…" aria-label="Filter list">
+  </div>
+
+  <h2>Hosted services</h2>
+
+  <section class="card" data-tags="hosted cloning emotion">
+    <h3>ElevenLabs</h3>
+    <span class="tag">hosted</span><span class="tag">cloning</span><span class="tag">emotion</span>
+    <p class="note">Many voices, voice cloning, strong expressive delivery. Paid.</p>
+    <div class="links">
+      <a href="https://elevenlabs.io/text-to-speech" target="_blank" rel="noopener">Official demo</a>
+      <a href="https://www.youtube.com/results?search_query=elevenlabs+voice+demo" target="_blank" rel="noopener">YouTube demos</a>
+    </div>
+  </section>
+
+  <section class="card" data-tags="hosted compare">
+    <h3>Soniox TTS comparison</h3>
+    <span class="tag">hosted</span><span class="tag">compare</span>
+    <p class="note">Sends the same text to several providers' APIs and lets you compare. Soniox runs it, so it is not neutral.</p>
+    <div class="links">
+      <a href="https://soniox.com/compare/tts" target="_blank" rel="noopener">Open comparison</a>
+    </div>
+  </section>
+
+  <section class="card" data-tags="hosted low-latency">
+    <h3>Cartesia</h3>
+    <span class="tag">hosted</span><span class="tag">low latency</span>
+    <p class="note">Fast streaming voices. Good for live conversation, less about story narration.</p>
+    <div class="links">
+      <a href="https://www.youtube.com/results?search_query=cartesia+sonic+tts+demo" target="_blank" rel="noopener">YouTube demos</a>
+    </div>
+  </section>
+
+  <h2>Open models you can run</h2>
+
+  <section class="card" data-tags="open kokoro">
+    <h3>Kokoro</h3>
+    <span class="tag open">open</span><span class="tag">this repo</span>
+    <p class="note">82M parameters, preset voices, no cloning. Runs on a CPU. Apache 2.0.</p>
+    <div class="links">
+      <a href="https://github.com/hexgrad/kokoro" target="_blank" rel="noopener">Project</a>
+      <a href="https://www.youtube.com/results?search_query=kokoro+tts+demo" target="_blank" rel="noopener">YouTube demos</a>
+    </div>
+  </section>
+
+  <section class="card" data-tags="open cloning emotion">
+    <h3>Chatterbox (Resemble AI)</h3>
+    <span class="tag open">open</span><span class="tag">cloning</span><span class="tag">emotion</span>
+    <p class="note">Clones from a short sample and adjusts how expressive the delivery is. Check the license before any public use.</p>
+    <div class="links">
+      <a href="https://github.com/resemble-ai/chatterbox" target="_blank" rel="noopener">Project</a>
+      <a href="https://www.youtube.com/results?search_query=chatterbox+voice+cloning+demo" target="_blank" rel="noopener">YouTube demos</a>
+    </div>
+  </section>
+
+  <section class="card" data-tags="open describe">
+    <h3>Parler-TTS</h3>
+    <span class="tag open">open</span><span class="tag">describe the voice</span>
+    <p class="note">You describe the voice and tone in plain words. Good for inventing characters.</p>
+    <div class="links">
+      <a href="https://github.com/huggingface/parler-tts" target="_blank" rel="noopener">Project</a>
+      <a href="https://www.youtube.com/results?search_query=parler+tts+demo" target="_blank" rel="noopener">YouTube demos</a>
+    </div>
+  </section>
+
+  <section class="card" data-tags="open many-voices">
+    <h3>Piper</h3>
+    <span class="tag open">open</span><span class="tag">many voices</span>
+    <p class="note">Fast, offline, many languages and voices. Lower quality than the others here.</p>
+    <div class="links">
+      <a href="https://github.com/rhasspy/piper" target="_blank" rel="noopener">Project</a>
+      <a href="https://www.youtube.com/results?search_query=piper+tts+demo" target="_blank" rel="noopener">YouTube demos</a>
+    </div>
+  </section>
+
+  <h2>Your own voice</h2>
+  <section class="card" data-tags="mine practice">
+    <h3>Your recordings</h3>
+    <span class="tag">private</span>
+    <p class="note">Put your own WAV or MP3 files in <code>private/voice/</code> (git-ignored). Listen to them here next to the samples above. Nothing in <code>private/</code> is committed.</p>
+    <div class="mine" id="mine"></div>
+  </section>
+</main>
+
+<script>
+  // Filter cards by tag text.
+  const filter = document.getElementById('filter');
+  filter.addEventListener('input', () => {
+    const q = filter.value.trim().toLowerCase();
+    document.querySelectorAll('section.card').forEach(card => {
+      const hay = (card.dataset.tags + ' ' + card.textContent).toLowerCase();
+      card.hidden = q !== '' && !hay.includes(q);
+    });
+  });
+
+  // List your own recordings if the files exist. Add names here as you record.
+  const MY_FILES = ['private/voice/first_try.mp3'];
+  const mine = document.getElementById('mine');
+  MY_FILES.forEach(path => {
+    const wrap = document.createElement('div');
+    const label = document.createElement('div');
+    label.textContent = path.split('/').pop();
+    const audio = document.createElement('audio');
+    audio.controls = true;
+    audio.preload = 'none';
+    audio.src = path;
+    audio.onerror = () => { wrap.remove(); };
+    wrap.append(label, audio);
+    mine.append(wrap);
+  });
+</script>
+</body>
+</html>
