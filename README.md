@@ -3,7 +3,7 @@
 A voice workshop and a shelf of family stories for the kids on the iPad, using [Kokoro](https://github.com/hexgrad/kokoro), a free open voice model that runs in the browser.
 
 - **🗣️ Voice Lab:** pick a speaker, build your own accent sound by sound, add a character (giant, mouse, ghost, robot), save it, and let it read a story. English only.
-- **🎭 People:** describe a character in words, get a voice profile from an AI, and hear them read any English text.
+- **🎭 People:** describe a character in words, meet a newly invented speaker, and hear them read any English text. An AI can write a richer profile.
 - **💥 Sound Lab:** make story sound effects with sliders.
 
 - **Thirteen stories** from folk tales around the world (Aesop, Japan, Korea, India, the Netherlands, France, Italy, Denmark and more), each in **English, 中文 and a third language** from its part of the world, with a soft synthesized tune. See `story_list.md`.
@@ -11,7 +11,7 @@ A voice workshop and a shelf of family stories for the kids on the iPad, using [
 - **🎬 Director's notes** open from ⚙️: why each character speaks, how to act it, sounds, moves and thoughts. Sound effects play on cue.
 - **Voices:** made ahead of time (works offline), **live in the browser** (English), or the iPad's own voice.
 
-**Current version: 0.7.0.** To check which version a device is running, open ⚙️ and read the bottom line.
+**Current version: 0.8.0.** To check which version a device is running, open ⚙️ and read the bottom line.
 
 **Known issue:** the audio is expected to be problematic on some devices. See `CHANGELOG.md`.
 

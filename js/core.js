@@ -83,6 +83,14 @@
     return row;
   };
 
+  // The controls for an invented speaker: four traits and "someone else". change() runs after each move.
+  V.madeTool = function (box, voice, change) {
+    [['high', 'How high', '🐘', '🐦'], ['bright', 'Bright', '🌑', '☀️'], ['clear', 'Clear', '🪨', '🔔'], ['quick', 'Quick', '🐢', '🐇']].forEach(function (k) {
+      box.appendChild(V.slider({ label: k[1], lo: k[2], hi: k[3], min: -100, max: 100, value: voice.made[k[0]], neutral: 0, input: function (v) { voice.made[k[0]] = v; }, change: change }));
+    });
+    box.appendChild(V.el('div', { class: 'row' }, [V.el('button', { text: '🎲 Somebody else like this', onclick: function () { voice.made.person = Math.floor(Math.random() * 100000); change(); } })]));
+  };
+
   /* ---------- things made in the Lab ---------- */
   var LKEY = 'voice.lab';
   function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
@@ -99,7 +107,7 @@
     });
     (Array.isArray(v.words) ? v.words : []).slice(0, 60).forEach(function (w) { if (Array.isArray(w) && str(w[0], 40) && str(w[1], 60)) words.push([str(w[0], 40), str(w[1], 60)]); });
     return { id: str(v.id, 40, ''), name: str(v.name, 30, ''), icon: str(v.icon, 5, '🙂'), base: PACK.test(v.base) ? v.base : 'af_heart', english: v.english === 'b' ? 'b' : 'a',
-      melody: PACK.test(v.melody) ? v.melody : '', amount: num(v.amount, 0, 100, 80), speed: num(v.speed, 0.5, 1.6, 1), rules: rules, words: words, fx: window.VoiceFx.clean(v.fx) };
+      made: window.VoiceInvent.clean(v.made), melody: PACK.test(v.melody) ? v.melody : '', amount: num(v.amount, 0, 100, 80), speed: num(v.speed, 0.5, 1.6, 1), rules: rules, words: words, fx: window.VoiceFx.clean(v.fx) };
   };
   V.cleanEffect = function (e) {
     e = e || {};
@@ -162,14 +170,14 @@
     status = status || function () {};
     var spd = Math.max(0.5, Math.min(2, voice.speed * (speed || 1)));
     return V.soundsFor(voice, text).then(function (words) {
-      var sounds = VoiceAccent.join(words), key = JSON.stringify([sounds, voice.base, voice.amount ? voice.melody : '', voice.melody ? voice.amount : 0, spd, V.settings.liveEngine]);
+      var sounds = VoiceAccent.join(words), key = JSON.stringify([sounds, voice.made || voice.base, voice.amount ? voice.melody : '', voice.melody ? voice.amount : 0, spd, V.settings.liveEngine]);
       if (!raws[key]) {
         raws[key] = Promise.resolve().then(function () {
           if (!VoiceLive.ready()) status('Getting the voice maker ready…');
           return VoiceLive.load(V.settings.liveEngine, function (got, all) { status('Downloading the voice maker: ' + Math.round(got / 1e6) + ' of ' + Math.round(all / 1e6) + ' MB (once)'); });
         }).then(function () {
           status('Making the voice…');
-          return VoiceLive.speak({ sounds: sounds, base: voice.base, melody: voice.melody, amount: voice.amount / 100, speed: spd });
+          return VoiceLive.speak({ sounds: sounds, base: voice.base, style: voice.made ? VoiceInvent.style(voice.made) : null, melody: voice.melody, amount: voice.amount / 100, speed: spd });
         });
         order.push(key);
         raws[key].catch(function () { delete raws[key]; });

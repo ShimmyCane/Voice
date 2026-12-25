@@ -2,7 +2,7 @@
    in index.html (?v= tags). Plain scripts, no build. Order: accent, fx, sound, live, core, lab, soundlab, people, reader, app. */
 (function () {
   'use strict';
-  var VERSION = '0.7.0';
+  var VERSION = '0.8.0';
   var V = window.Voice, $ = V.$, settings = V.settings, save = V.save, logError = V.logError;
   V.version = VERSION;
 

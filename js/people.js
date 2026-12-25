@@ -25,6 +25,14 @@
     p.id = ''; if (!p.about) p.about = $('pplAbout').value;
     load(p); $('pplAnswer').value = ''; $('pplMsg').textContent = 'Here is ' + draft.name + '. Tap ▶.';
   });
+  $('pplMeet').addEventListener('click', function () {
+    var about = $('pplAbout').value.trim(); if (!about) { $('pplMsg').textContent = 'Describe the person first.'; return; }
+    if (!V.okToLeave('people', draft, dirty())) return;
+    var r = VoiceInvent.character(about, Math.floor(Math.random() * 100000));
+    if ($('pplText').value.trim()) r.profile.reading = P.direct($('pplText').value, clean(r.profile));
+    load(r.profile); $('pplMsg').textContent = r.understood.length ? 'I heard: ' + r.understood.join(', ') + '.' : 'I did not know those words, so here is somebody ordinary. An AI understands more.';
+    perform(draft.reading, 0);
+  });
   $('pplRead').addEventListener('click', function () {
     var lines = P.direct($('pplText').value, draft); if (!lines.length) { $('pplMsg').textContent = 'Type something to read first.'; return; }
     stop(); draft.reading = lines; touched(); renderLines(); $('pplMsg').textContent = draft.name + ' will read it. Tap ▶.';
@@ -84,7 +92,8 @@
       return el('button', { class: 'tile mood', onclick: function () { var l = draft.reading.filter(function (x) { return x.mood === m; })[0] || draft.reading[0]; perform([{ text: l ? l.text : 'Hello, this is me.', mood: m }], 0, true); } }, [el('b', { text: m }), el('small', { text: draft.moods[m].direct })]);
     })));
     var f = draft.voice.fx;
-    [['Pitch', '🐘', '🐦', f, 'pitch', -12, 12, 0.5], ['Body size', '🐭', '🦣', f, 'size', -100, 100, 1], ['Ups and downs', '😐', '🎢', f, 'melody', 0, 200, 1], ['Talking speed', '🐢', '🐇', draft.voice, 'speed', 0.5, 1.6, 0.01]].forEach(function (k) {
+    if (draft.voice.made) V.madeTool(box, draft.voice, function () { touched(); var l = draft.reading[0]; if (l && VoiceLive.ready()) perform([l], 0, true); });
+    (draft.voice.made ? [] : [['Pitch', '🐘', '🐦', f, 'pitch', -12, 12, 0.5]]).concat([['Body size', '🐭', '🦣', f, 'size', -100, 100, 1], ['Ups and downs', '😐', '🎢', f, 'melody', 0, 200, 1], ['Talking speed', '🐢', '🐇', draft.voice, 'speed', 0.5, 1.6, 0.01]]).forEach(function (k) {
       box.appendChild(V.slider({ label: k[0], lo: k[1], hi: k[2], min: k[5], max: k[6], step: k[7], value: k[3][k[4]], input: function (v) { k[3][k[4]] = v; }, change: touched }));
     });
     box.appendChild(el('div', { class: 'row' }, [el('button', { text: '🎛️ Use this voice in the Lab', onclick: function () { V.labScreen.open(draft); } })]));

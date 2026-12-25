@@ -12,7 +12,8 @@ This project grew up in the Index nursery (`ShimmyCane/Index`, `03 Projects/Voic
 - Backlog: `todo.md`. Planned stories: `story_list.md`. Version log and the known audio issue: `CHANGELOG.md`.
 - Page: `index.html`, `css/style.css`. Scripts load in this order and share `window.Voice` (V): `js/accent.js` (sound swaps, no page code), `js/fx.js` (character effects, no page code), `js/sound.js` (effects and tunes), `js/live.js` + `js/live_worker.js` (Kokoro in a worker), `js/core.js` (settings, saved voices, `V.speak`), `js/profile.js` (character profiles, no page code), `js/lab.js`, `js/soundlab.js`, `js/people.js`, `js/reader.js` (stories), `js/app.js` (screens, ⚙️, notes).
 - Library: `lib/kokoro.web.js` (vendored kokoro-js 1.2.1, Apache 2.0, licence in `lib/`).
-- Characters: `people/<id>.js` (skill `.claude/skills/cast-voice`), performed by Kokoro in the page or VoxCPM2 in `tools/perform.py`.
+- Characters: `people/<id>.js` (skill `.claude/skills/cast-voice`). Invented speakers: `js/invent.js` (also the word list behind "Meet them") + `js/people_space.js`, made by `tools/make_people_space.py`.
+- **Keep the repo light** (Jimmy): no model weights, no heavy engines, no GPU. The voice model downloads to the device.
 - Saved voices and effects pass through `V.cleanVoice` / `V.cleanEffect` / `V.cleanPerson` on load and paste; add any new field there or it is dropped.
 - Stories: `stories/<id>.js` (text, edited by hand) and `stories/<id>.audio.js` (made by the script). Audio: `audio/<id>.<voice>.mp3`.
 - Audio maker: `tools/make_kokoro.py` (setup in its header; the model files stay outside the repo).

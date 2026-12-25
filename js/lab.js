@@ -11,7 +11,9 @@
     ['Hindi', 'hf_alpha hf_beta hm_omega hm_psi'], ['Japanese', 'jf_alpha jf_gongitsune jf_nezumi jf_tebukuro jm_kumo'],
     ['Chinese', 'zf_xiaobei zf_xiaoni zf_xiaoxiao zf_xiaoyi zm_yunjian zm_yunxi zm_yunxia zm_yunyang']
   ].map(function (g) { return { name: g[0], ids: g[1].split(' ') }; });
+  var INVENT = '✨ Invent';
   function nice(id) { var n = id.slice(3); return (id.charAt(1) === 'f' ? '👩 ' : '👨 ') + n.charAt(0).toUpperCase() + n.slice(1); }
+  function where(v) { return v.made ? INVENT : groupOf(v.base).name; }
   function groupOf(id) { return SPEAKERS.filter(function (g) { return g.ids.indexOf(id) >= 0; })[0] || SPEAKERS[0]; }
 
   var LINES = ['I think the red car is over there, brother!', 'Would you like a little water with your cheese?', 'Who is that knocking at my door this very morning?'];
@@ -25,7 +27,7 @@
     ['growl', 'Growl', '🙂', '🐯'], ['shiver', 'Shiver', '🙂', '🥶'], ['whisper', 'Whisper', '🗣️', '🤫'], ['robot', 'Robot', '🙂', '🤖'], ['radio', 'Old radio', '🙂', '📻'], ['echo', 'Echo', '🏠', '🏔️']
   ];
 
-  var draft = V.cleanVoice(V.settings.labDraft || {}), tab = 'speaker', group = groupOf(draft.base).name, openSound = '', job = 0, playing = false, lastMade = null;
+  var draft = V.cleanVoice(V.settings.labDraft || {}), tab = 'speaker', group = where(draft), openSound = '', job = 0, playing = false, lastMade = null;
   function dirty() { var s = V.find('voices', draft.id); return s ? JSON.stringify(s) !== JSON.stringify(V.cleanVoice(draft)) : JSON.stringify(V.cleanVoice(draft)) !== JSON.stringify(V.cleanVoice({})); }
   function touched() { V.settings.labDraft = draft; V.save(); renderShelf(); }
 
@@ -49,11 +51,11 @@
   function sayDraft() { say(V.cleanVoice(draft), $('labText').value); }
   function sayAgain() { if (VoiceLive.ready()) sayDraft(); }      // after a change, only once the voice maker is there
   $('labPlay').addEventListener('click', function () { if (playing) stop(); else sayDraft(); });
-  $('labPlain').addEventListener('click', function () { say(V.cleanVoice({ base: draft.base, english: draft.base.charAt(0) === 'b' ? 'b' : 'a' }), $('labText').value); });
+  $('labPlain').addEventListener('click', function () { say(V.cleanVoice({ base: draft.base, made: draft.made, english: !draft.made && draft.base.charAt(0) === 'b' ? 'b' : 'a' }), $('labText').value); });
   $('labWav').addEventListener('click', function () { if (lastMade) V.download(V.wav(lastMade.r.audio, lastMade.r.rate), lastMade.name); });
 
   /* ---------- my voices, name, face ---------- */
-  function load(v) { stop(); draft = V.cleanVoice(v); group = groupOf(draft.base).name; openSound = ''; render(); touched(); }
+  function load(v) { stop(); draft = V.cleanVoice(v); group = where(draft); openSound = ''; render(); touched(); }
   function renderShelf() {
     V.shelf($('labShelf'), 'voices', draft, dirty(), function (v) { load(v || {}); });
     $('labSave').textContent = dirty() || !draft.id ? '💾 Save' : '✓ Saved';
@@ -82,12 +84,14 @@
   }
 
   function speakerTool(box) {
-    box.appendChild(el('div', { class: 'chips' }, SPEAKERS.map(function (g) { return el('button', { class: 'chip' + (g.name === group ? ' on' : ''), text: g.name, onclick: function () { group = g.name; render(); } }); })));
+    box.appendChild(el('div', { class: 'chips' }, [{ name: INVENT }].concat(SPEAKERS).map(function (g) { return el('button', { class: 'chip' + (g.name === group ? ' on' : ''), text: g.name, onclick: function () { group = g.name; if (group === INVENT && !draft.made) { draft.made = VoiceInvent.clean({ person: Math.floor(Math.random() * 100000) }); touched(); } render(); } }); })));
+    if (group === INVENT) { box.appendChild(el('p', { class: 'hint', text: 'A new person who does not exist.' })); V.madeTool(box, draft, function () { touched(); sayAgain(); }); } else {
     var ids = SPEAKERS.filter(function (g) { return g.name === group; })[0].ids;
     box.appendChild(el('div', { class: 'tiles' }, ids.map(function (id) {
-      return el('button', { class: 'tile' + (id === draft.base ? ' on' : ''), 'data-base': id, text: nice(id), onclick: function () { draft.base = id; draft.english = id.charAt(0) === 'b' ? 'b' : 'a'; touched(); render(); sayAgain(); } });
+      return el('button', { class: 'tile' + (id === draft.base && !draft.made ? ' on' : ''), 'data-base': id, text: nice(id), onclick: function () { draft.base = id; draft.made = null; draft.english = id.charAt(0) === 'b' ? 'b' : 'a'; touched(); render(); sayAgain(); } });
     })));
     if (group !== 'American' && group !== 'British') box.appendChild(el('p', { class: 'hint', text: 'This speaker learned to talk in ' + group + ', and will read your English.' }));
+    }
     box.appendChild(V.slider({ label: 'Talking speed', lo: '🐢', hi: '🐇', min: 0.5, max: 1.6, step: 0.05, value: draft.speed, neutral: 1, show: function (v) { return v.toFixed(2) + '×'; }, input: function (v) { draft.speed = v; }, change: function () { touched(); sayAgain(); } }));
   }
 

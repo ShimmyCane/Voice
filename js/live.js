@@ -48,8 +48,8 @@
   window.VoiceLive = {
     load: load,
     sounds: function (text, english) { return ask({ type: 'sounds', text: text, english: english }).then(function (m) { return m.sounds; }); },
-    // o: { sounds, base, melody, amount 0..1, speed } -> { audio: Float32Array, rate }
-    speak: function (o) { return ask({ type: 'speak', sounds: o.sounds, base: o.base, melody: o.melody, amount: o.amount, speed: o.speed }).then(function (m) { return { audio: m.audio, rate: m.rate }; }); },
+    // o: { sounds, base or style, melody, amount 0..1, speed } -> { audio: Float32Array, rate }
+    speak: function (o) { return ask({ type: 'speak', sounds: o.sounds, base: o.base, style: o.style, melody: o.melody, amount: o.amount, speed: o.speed }).then(function (m) { return { audio: m.audio, rate: m.rate }; }); },
     ready: function () { return ready; }
   };
 })();

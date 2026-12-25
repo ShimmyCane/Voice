@@ -1,4 +1,4 @@
-// Character profile, written from Jimmy's description. Shape: js/profile.js. tools/perform.py reads the JSON between ( and ).
+// Character profile, written from Jimmy's description. Shape: js/profile.js.
 window.VOICE_PEOPLE = window.VOICE_PEOPLE || [];
 window.VOICE_PEOPLE.push({
   "voiceProfile": 1, "id": "farm_kid", "name": "Pip", "icon": "🌾",
@@ -11,10 +11,10 @@ window.VOICE_PEOPLE.push({
   },
   "design": "A small child of about nine with a light, bright, slightly breathy voice and a gentle country lilt. Eager and quick, with pitch that climbs when boasting and drops to a shy hush when unsure. Sincere and open, never smug.",
   "voice": {
-    "base": "af_sky", "english": "a", "speed": 1.02, "melody": "", "amount": 0,
+    "made": { "high": 90, "bright": 45, "clear": 20, "quick": 15, "person": 1 }, "english": "a", "speed": 1, "melody": "", "amount": 0,
     "rules": { "ng": { "to": "n", "where": "end" } },
     "words": [["going to", "gonna"]],
-    "fx": { "pitch": 6.5, "size": -55, "melody": 125 }
+    "fx": { "size": -30, "melody": 125 }
   },
   "moods": {
     "telling": { "when": "plain", "direct": "open and friendly, glad to be asked", "pause": 0.35 },

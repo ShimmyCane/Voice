@@ -30,3 +30,5 @@
 28. **Average brightness is a poor test of voice size.** It gave the wrong direction for one voice. Line up the smoothed spectrum on a log-frequency scale instead, and check the method on tape-speed copies first.
 29. **A hash that equals an element id makes the browser scroll to it.** Screen ids are `labPage` and `soundPage`, not `lab` and `sounds`.
 30. **Give a worker the same `?v=` as the page.** Otherwise an iPad can pair a new page with an old cached worker.
+31. **Look for the light route before proposing a big model.** Jimmy turned down a GPU engine; the needed variety was already inside Kokoro's 54 voices.
+32. **Fitted controls need a held-out test.** Pitch, brightness, clearness and pace passed (0.78 to 0.97); liveliness scored 0.6 and went the wrong way in use, so it is not offered as a trait.

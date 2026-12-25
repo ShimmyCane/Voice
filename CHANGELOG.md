@@ -16,11 +16,16 @@ Not adopted, kept on the unmerged branch `claude/smoother-voice`: an audio maker
 
 Tip: ⚙️ "Story voice speed" is best left on Normal. Slow, Calm and Quick stretch the recorded sound, which can make it wobble.
 
+## 0.8.0 — 2026-12-25
+- **✨ Invented speakers:** new people who do not exist, made from four traits (high, bright, clear, quick) and a "somebody else" button. One 34 KB table (`js/people_space.js`); no new model and no speaker files to download.
+- **✨ Meet them:** type a description and hear the person at once. It uses a word list in the page, no AI. "Copy for an AI" is still there for richer characters.
+- Pip is now an invented speaker.
+- Removed `tools/perform.py` (VoxCPM2): too heavy, by Jimmy's choice.
+
 ## 0.7.0 — 2026-12-25
 - **🎭 People:** describe a person in words, get a character profile, and hear them read. The profile holds who they are, how they sound, and how each mood changes them.
 - "Copy for an AI" makes the request for any AI; paste its answer back. No key in the page. "Read with this character" reads any text, choosing moods by simple rules.
 - First character: Pip, the small, ambitious farm child (`people/farm_kid.js`).
-- `tools/perform.py`: performs a profile with VoxCPM2, a model that designs voices from words. **Written, not yet run with the model.**
 
 ## 0.6.0 — 2026-12-25
 - **The Voice Lab is now the home screen.** Three screens: 🗣️ Voices, 💥 Sounds, 📚 Stories.

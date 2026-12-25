@@ -1,6 +1,5 @@
 /* Voice — a character profile: a person, the voice they have, and how each mood changes it. No page code here.
-   One profile drives two engines: "voice" is the recipe for Kokoro in the browser (a sketch), "design" and each mood's
-   "direct" are plain words for a model that designs and directs voices (tools/perform.py).
+   "voice" and the numbers in each mood are what you hear. "design" and each mood's "direct" say the same in plain words.
    { voiceProfile: 1, id, name, icon, about, design,
      who:     { wants, from, hides, habit },
      voice:   a recipe as in V.cleanVoice (js/core.js),
@@ -73,9 +72,9 @@
       'FIELDS',
       '- voiceProfile: 1. name, icon (one emoji), about (the description above).',
       '- who: { wants, from, hides, habit }. habit is one thing they do when they talk. One short sentence each.',
-      '- design: 2 or 3 sentences for a voice-design model: age, size of voice, texture, pitch, pace, energy, accent, attitude. Only what can be heard.',
-      '- voice: base (one of: ' + speakers + '; f = woman, m = man), english "a" American or "b" British, speed 0.5-1.6 (1 normal),',
-      '  melody (another base whose rhythm is borrowed, or "") and amount 0-100,',
+      '- design: 1 or 2 sentences: age, size of voice, texture, pitch, pace, energy, accent, attitude. Only what can be heard.',
+      '- voice: made: an invented speaker { high, bright, clear (low = husky), quick, person }, each -100..100 with 0 average (a child is high 75 to 95, a grown man -50 to -80), person any whole number. english "a" American or "b" British, speed 0.5-1.6 (1 normal),',
+      '  melody (borrow the rhythm of one of: ' + speakers + ', or "") and amount 0-100,',
       '  rules: accent, { <sound id>: { to: IPA, where: any | start | end | coda } }. Use few. Sound ids: ' + sounds,
       '  words: [[word, respelled]], fx: pitch -12..12, size -100 (tiny body) .. 100 (huge), melody 0-200 (100 normal, more = livelier), growl, shiver, whisper, robot, radio, echo 0-100.',
       '- moods: 4 to 6 named moods this person really has. Each has when (plain | exclaim | question | quiet, or ""), direct (an acting note in plain words), and changes from their normal voice:',

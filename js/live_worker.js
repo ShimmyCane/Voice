@@ -1,7 +1,7 @@
 /* Voice — the voice maker. Runs off the page's main thread so the page stays responsive.
    In:   {type:'sounds', id, text, english}                    text -> speech sounds (IPA). Needs no download.
          {type:'load', id, device}                             get the voice model (once)
-         {type:'speak', id, sounds, base, melody, amount, speed}
+         {type:'speak', id, sounds, base or style (256 numbers), melody, amount, speed}
    Out:  {type:'progress', loaded, total, file}  {type:'done', id, ...}  {type:'error', id, message}
    A Kokoro voice is 256 numbers: the first 128 set the tone of the voice, the last 128 its rhythm and melody.
    "Borrow a melody" mixes only the second half with another voice's, so the speaker stays the same person. */
@@ -58,12 +58,12 @@ function pieces(s) {
 
 async function speak(m) {
   if (!tts) throw new Error('The voice maker is not loaded yet.');
-  const base = await pack(m.base), amount = m.melody ? Math.max(0, Math.min(1, m.amount || 0)) : 0, other = amount ? await pack(m.melody) : null;
+  const base = m.style || await pack(m.base), amount = m.melody ? Math.max(0, Math.min(1, m.amount || 0)) : 0, other = amount ? await pack(m.melody) : null;
   const parts = [];
   for (const s of pieces(m.sounds)) {
     const { input_ids } = tts.tokenizer(s, { truncation: true });
-    const at = STYLE * Math.min(Math.max(input_ids.dims.at(-1) - 2, 0), base.length / STYLE - 1), style = base.slice(at, at + STYLE);
-    if (other) for (let i = TONE; i < STYLE; i++) style[i] += (other[at + i] - style[i]) * amount;
+    const n = Math.max(input_ids.dims.at(-1) - 2, 0), row = (v) => STYLE * Math.min(n, v.length / STYLE - 1), at = row(base), style = base.slice(at, at + STYLE);
+    if (other) for (let i = TONE; i < STYLE; i++) style[i] += (other[row(other) + i] - style[i]) * amount;
     const T = input_ids.constructor;
     const { waveform } = await tts.model({ input_ids, style: new T('float32', style, [1, STYLE]), speed: new T('float32', [m.speed || 1], [1]) });
     parts.push(waveform.data);
