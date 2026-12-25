@@ -1,6 +1,6 @@
 # Voice — Claude Code guide
 
-A shelf of family stories for the kids on the iPad, narrated by Kokoro, a free open voice model. Audio is made ahead of time (or live in the browser, English only). Thirteen stories, each in English, 中文 and a third language from its part of the world, with a synthesized tune. Read along with the spoken word highlighted, speed read (red focus letter, drag speed slider), and 🎬 director's notes with sound effects.
+A Voice Lab (home screen: make voices, accents and sound effects) and a shelf of family stories for the kids on the iPad, both on Kokoro, a free open voice model. Audio is made ahead of time (or live in the browser, English only). Thirteen stories, each in English, 中文 and a third language from its part of the world, with a synthesized tune. Read along with the spoken word highlighted, speed read (red focus letter, drag speed slider), and 🎬 director's notes with sound effects.
 
 This project grew up in the Index nursery (`ShimmyCane/Index`, `03 Projects/Voice/`) and moved here on 2026-11-10. **This repo is public:** treat every commit as published.
 
@@ -10,7 +10,9 @@ This project grew up in the Index nursery (`ShimmyCane/Index`, `03 Projects/Voic
 - Questions and answers with Jimmy: `convo/convo v0.X.md`. Never compact or rewrite an old one; start a new version.
 - Claude's notes: `notes/brief.md` (current state, verified vs. unverified) and `notes/lessons.md`. Update both after meaningful work.
 - Backlog: `todo.md`. Planned stories: `story_list.md`. Version log and the known audio issue: `CHANGELOG.md`.
-- Page: `index.html`, `css/style.css`, `js/app.js` (app), `js/sound.js` (effects and tunes), `js/live.js` + `js/live_worker.js` + `lib/kokoro.web.js` (live Kokoro, vendored kokoro-js 1.2.1, Apache 2.0, licence in `lib/`).
+- Page: `index.html`, `css/style.css`. Scripts load in this order and share `window.Voice` (V): `js/accent.js` (sound swaps, no page code), `js/fx.js` (character effects, no page code), `js/sound.js` (effects and tunes), `js/live.js` + `js/live_worker.js` (Kokoro in a worker), `js/core.js` (settings, saved voices, `V.speak`), `js/lab.js`, `js/soundlab.js`, `js/reader.js` (stories), `js/app.js` (screens, ⚙️, notes).
+- Library: `lib/kokoro.web.js` (vendored kokoro-js 1.2.1, Apache 2.0, licence in `lib/`).
+- Saved voices and effects pass through `V.cleanVoice` / `V.cleanEffect` on load and paste; add any new field there or it is dropped.
 - Stories: `stories/<id>.js` (text, edited by hand) and `stories/<id>.audio.js` (made by the script). Audio: `audio/<id>.<voice>.mp3`.
 - Audio maker: `tools/make_kokoro.py` (setup in its header; the model files stay outside the repo).
 

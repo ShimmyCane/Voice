@@ -11,8 +11,12 @@
 - [x] 0.5 ten more stories (2026-11-10): tortoise_hare, urashima, sun_moon, stone_soup, dike_boy, pinocchio, ant_grasshopper, monkey_crocodile, lion_mouse, emperor_clothes
 - [ ] Listen to every new narration and mark the weak ones (Italian and French share voices; Hindi and Portuguese are untried by a native ear)
 - [ ] Write the next story from `story_list.md` ("Ideas for next")
-- [ ] 0.6 Family database: `voice_stories`, `voice_versions`, `voice_notes`, bucket `voice-audio`, sign-in, device cache
-- [ ] 0.7 ✨ Make voice (Kokoro in the browser, no key), versions and restore
+- [x] 0.6 Voice Lab as the home screen: own accents, characters, Sound Lab, my voices in stories (2026-12-25)
+- [ ] Listen on the iPad: do the accents and characters sound good? How long does one line take (Small and Fast)?
+- [ ] Decide: keep finished story lines on the device, so a story in my voices plays at once the second time
+- [ ] Decide: accents in the other languages (the live voice is English only)
+- [ ] 0.7 Family database: `voice_stories`, `voice_versions`, `voice_notes`, bucket `voice-audio`, sign-in, device cache
+- [ ] 0.8 ✨ Make voice (Kokoro in the browser, no key), versions and restore
 - [x] Moved to its own repo, ShimmyCane/Voice (2026-11-10)
 - [ ] **Turn on GitHub Pages** for this repo (Settings → Pages → Deploy from a branch → main, / root). Link: https://shimmycane.github.io/Voice/
 - [ ] Point the Voice tile on the Index home page at the Pages link (Jimmy to ask; that file is human-only) and decide whether to keep the old copy in Index (`03 Projects/Voice/`, frozen at 0.4.0)

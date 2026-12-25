@@ -1,15 +1,14 @@
-/* Voice — Kokoro live: the same open voice model, run inside this browser.
-   Loaded only when someone picks "Kokoro · live". The first time it downloads the model
-   (about 92 MB small, 326 MB fast) from huggingface.co; the browser keeps it for next time.
-   The model runs in a worker (js/live_worker.js) so the page never freezes.
-   Library: lib/kokoro.web.js (kokoro-js 1.2.1, Apache 2.0). English only (its phonemizer is English). */
+/* Voice — the page's side of the voice maker (js/live_worker.js). Nothing big loads until someone asks to hear a voice.
+   The first time it downloads the open Kokoro model (about 92 MB small, 326 MB fast) from huggingface.co; the browser keeps it.
+   Library: lib/kokoro.web.js (kokoro-js 1.2.1, Apache 2.0). English only (its text-to-sounds step is English). */
 (function () {
   'use strict';
   var worker = null, seq = 0, waiting = {}, ready = false, engine = '', loading = null, onProgress = null, files = {};
+  var tag = (document.currentScript && document.currentScript.src.split('?')[1]) || '';     // same ?v= as this file, so page and worker always match
 
   function start() {
     if (worker) return worker;
-    worker = new Worker(new URL('js/live_worker.js', document.baseURI).href, { type: 'module' });
+    worker = new Worker(new URL('js/live_worker.js' + (tag ? '?' + tag : ''), document.baseURI).href, { type: 'module' });
     worker.onmessage = function (e) {
       var m = e.data;
       if (m.type === 'progress') {
@@ -24,7 +23,7 @@
       if (m.type === 'error') w.reject(new Error(m.message)); else w.resolve(m);
     };
     worker.onerror = function (e) {
-      var msg = (e && e.message) || 'The live voice worker stopped.';
+      var msg = (e && e.message) || 'The voice maker stopped.';
       Object.keys(waiting).forEach(function (k) { waiting[k].reject(new Error(msg)); delete waiting[k]; });
       worker = null; ready = false; loading = null;
     };
@@ -42,20 +41,15 @@
     if (ready && engine === device) return Promise.resolve();
     if (loading && engine === device) return loading;
     engine = device; ready = false; files = {};
-    loading = ask({ type: 'load', device: device }).then(function () { ready = true; }, function (err) { loading = null; throw err; });
+    var mine = loading = ask({ type: 'load', device: device }).then(function () { if (engine === device) ready = true; }, function (err) { if (loading === mine) loading = null; throw err; });
     return loading;
-  }
-
-  // Resolves to { audio: Float32Array, rate: sampling rate }.
-  function generate(text, voice, speed) {
-    if (!ready) return Promise.reject(new Error('Live voice is not loaded yet.'));
-    return ask({ type: 'generate', text: text, voice: voice, speed: speed || 1 }).then(function (m) { return { audio: m.audio, rate: m.rate }; });
   }
 
   window.VoiceLive = {
     load: load,
-    generate: generate,
-    ready: function () { return ready; },
-    canWebGPU: function () { return !!navigator.gpu; }
+    sounds: function (text, english) { return ask({ type: 'sounds', text: text, english: english }).then(function (m) { return m.sounds; }); },
+    // o: { sounds, base, melody, amount 0..1, speed } -> { audio: Float32Array, rate }
+    speak: function (o) { return ask({ type: 'speak', sounds: o.sounds, base: o.base, melody: o.melody, amount: o.amount, speed: o.speed }).then(function (m) { return { audio: m.audio, rate: m.rate }; }); },
+    ready: function () { return ready; }
   };
 })();
