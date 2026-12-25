@@ -1,7 +1,7 @@
 # Voice — AI Brief
 
 **Updated:** 2026-12-25 (moved from `ShimmyCane/Index`, `04 AI/Voice/brief.md`)
-**Status:** 0.6.0, not device-tested by Claude. Voice Lab is the home screen; thirteen stories. **Known issue: the audio is expected to be problematic on some devices** (see `CHANGELOG.md`). Open questions in `convo/convo v0.6.md`, `v0.5.md`, `v0.4.md`.
+**Status:** 0.7.0, not device-tested by Claude. Voice Lab is the home screen; thirteen stories. **Known issue: the audio is expected to be problematic on some devices** (see `CHANGELOG.md`). Open questions in `convo/convo v0.6.md`, `v0.5.md`, `v0.4.md`.
 **Track:** A. Family play.
 
 ## Goal
@@ -13,6 +13,10 @@ A story shelf for the kids on the iPad. Stories play in natural Kokoro voices, e
 - Baker `tools/make_kokoro.py` (kokoro-onnx, npm weights). It owns the tokens and stores `source` so stale audio is detected.
 - Live: a module worker imports the vendored kokoro-js and loads the model from huggingface.co (q8 on WASM, fp32 on WebGPU). The page asks for one line at a time, makes three lines ahead, plays with Web Audio, and estimates the highlight per line. English only.
 - Planned: 0.7 Family database, 0.8 make and save audio from the browser (no key).
+
+## 0.7 Characters (2026-12-25)
+- Design: `schematic.md` 6f. Verified in headless Chromium: request text, a pasted answer, three bad answers refused, out-of-range values clamped, save, move by code, open in Lab, reading with line marker, WAV; three widths with no errors. Pip's moods measured at 236 to 261 Hz and 2.17 to 2.65 s for one line.
+- Unverified: listening; an answer from an outside AI (the test used a hand-written one); **`tools/perform.py` has only had a dry run**. The environment that allows huggingface.co could not be switched to because its name has brackets.
 
 ## 0.6 Voice Lab (2026-12-25)
 - Asked for: rewrite around tweaking voices, new accents and sounds. Jimmy's answers are in `convo/convo v0.8.md`. Design: `schematic.md` 6e. File map: `CLAUDE.md`.

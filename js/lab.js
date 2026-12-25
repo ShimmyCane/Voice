@@ -192,5 +192,10 @@
   }
 
   render();
-  V.labScreen = { refresh: render, stop: stop };
+  V.speakers = SPEAKERS.reduce(function (a, g) { return a.concat(g.ids); }, []);
+  V.labScreen = { refresh: render, stop: stop,
+    open: function (person) {      // a character's voice, opened here as a new voice
+      if (!V.okToLeave('voices', draft, dirty())) return;
+      var v = V.cleanVoice(person.voice); v.id = ''; v.name = person.name; v.icon = person.icon; load(v); location.hash = 'lab';
+    } };
 })();

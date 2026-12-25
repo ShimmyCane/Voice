@@ -12,11 +12,15 @@
 - [ ] Listen to every new narration and mark the weak ones (Italian and French share voices; Hindi and Portuguese are untried by a native ear)
 - [ ] Write the next story from `story_list.md` ("Ideas for next")
 - [x] 0.6 Voice Lab as the home screen: own accents, characters, Sound Lab, my voices in stories (2026-12-25)
+- [x] 0.7 character profiles from a description, and a reader (2026-12-25)
+- [ ] **Run `tools/perform.py` with VoxCPM2**: needs huggingface.co (environment "Voice (model downloads)") and ideally a GPU
+- [ ] Compare Pip on Kokoro and VoxCPM2 by ear; then decide where the engine runs
+- [ ] Describe-and-go button in the page (an AI key as an Edge Function secret)
 - [ ] Listen on the iPad: do the accents and characters sound good? How long does one line take (Small and Fast)?
 - [ ] Decide: keep finished story lines on the device, so a story in my voices plays at once the second time
 - [ ] Decide: accents in the other languages (the live voice is English only)
-- [ ] 0.7 Family database: `voice_stories`, `voice_versions`, `voice_notes`, bucket `voice-audio`, sign-in, device cache
-- [ ] 0.8 ✨ Make voice (Kokoro in the browser, no key), versions and restore
+- [ ] 0.8 Family database: `voice_stories`, `voice_versions`, `voice_notes`, bucket `voice-audio`, sign-in, device cache
+- [ ] 0.9 ✨ Make voice (Kokoro in the browser, no key), versions and restore
 - [x] Moved to its own repo, ShimmyCane/Voice (2026-11-10)
 - [ ] **Turn on GitHub Pages** for this repo (Settings → Pages → Deploy from a branch → main, / root). Link: https://shimmycane.github.io/Voice/
 - [ ] Point the Voice tile on the Index home page at the Pages link (Jimmy to ask; that file is human-only) and decide whether to keep the old copy in Index (`03 Projects/Voice/`, frozen at 0.4.0)

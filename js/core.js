@@ -25,7 +25,7 @@
   /* ---------- settings ---------- */
   var KEY = 'voice.settings';
   var DEFAULTS = { size: 'm', highlight: '1', rate: '1', wpm: 200, notes: '0', sfx: '1', music: '1', liveEngine: 'wasm', langPick: {}, voiceEn: '', voiceZh: '', track: {}, best: {}, showErrors: false,
-    labLine: '', labDraft: null, soundDraft: null, labCast: {}, sfxSwap: {} };
+    labLine: '', labDraft: null, soundDraft: null, personDraft: null, labCast: {}, sfxSwap: {} };
   V.settings = JSON.parse(JSON.stringify(DEFAULTS));
   try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) for (var x in DEFAULTS) if (x in s) V.settings[x] = s[x]; } catch (e) { /* storage blocked */ }
   V.save = function () { try { localStorage.setItem(KEY, JSON.stringify(V.settings)); } catch (e) { /* storage blocked */ } };
@@ -110,8 +110,9 @@
     });
     return { id: str(e.id, 40, ''), name: str(e.name, 30, ''), icon: str(e.icon, 5, '💥'), echo: num(e.echo, 0, 100, 0), layers: layers.length ? layers : [V.cleanEffect({ layers: [{}] }).layers[0]] };
   };
-  V.lab = { voices: [], effects: [] };
-  function readLab(d) { return { voices: (Array.isArray(d && d.voices) ? d.voices : []).map(V.cleanVoice), effects: (Array.isArray(d && d.effects) ? d.effects : []).map(V.cleanEffect) }; }
+  V.cleanPerson = function (p) { return window.VoiceProfile.clean(p, V.cleanVoice); };
+  V.lab = { voices: [], effects: [], people: [] };
+  function readLab(d) { return { voices: (Array.isArray(d && d.voices) ? d.voices : []).map(V.cleanVoice), effects: (Array.isArray(d && d.effects) ? d.effects : []).map(V.cleanEffect), people: (Array.isArray(d && d.people) ? d.people : []).map(V.cleanPerson) }; }
   V.loadLab = function () { try { V.lab = readLab(JSON.parse(localStorage.getItem(LKEY) || 'null')); } catch (e) { /* storage blocked or damaged */ } };
   V.saveLab = function () { try { localStorage.setItem(LKEY, JSON.stringify(V.lab)); return true; } catch (e) { V.logError('Could not save on this device.'); return false; } };
   V.find = function (kind, id) { return V.lab[kind].filter(function (x) { return x.id === id; })[0] || null; };
@@ -122,17 +123,18 @@
     return V.saveLab();
   };
   V.drop = function (kind, id) { V.lab[kind] = V.lab[kind].filter(function (x) { return x.id !== id; }); V.saveLab(); };
-  V.exportLab = function () { return JSON.stringify({ voiceLab: 1, voices: V.lab.voices, effects: V.lab.effects }); };
+  V.exportLab = function () { return JSON.stringify({ voiceLab: 1, voices: V.lab.voices, effects: V.lab.effects, people: V.lab.people }); };
   V.importLab = function (text) {      // returns how many came in; throws on something that is not a Voice code
     var d = JSON.parse(text); if (!d || d.voiceLab !== 1) throw new Error('not a Voice code');
     var add = readLab(d);
     add.voices.forEach(function (v) { v.id = v.id || V.uid('v'); v.name = v.name || 'Voice'; V.put('voices', v); });
     add.effects.forEach(function (e) { e.id = e.id || V.uid('e'); e.name = e.name || 'Sound'; V.put('effects', e); });
-    return add.voices.length + add.effects.length;
+    add.people.forEach(function (p) { p.id = p.id || V.uid('p'); V.put('people', p); });
+    return add.voices.length + add.effects.length + add.people.length;
   };
 
   /* ---------- shared by both Labs: the row of saved things, and the face picker ---------- */
-  V.okToLeave = function (kind, draft, dirty) { return !dirty || window.confirm('Leave without saving "' + (draft.name || (kind === 'voices' ? 'this voice' : 'this sound')) + '"?'); };
+  V.okToLeave = function (kind, draft, dirty) { return !dirty || window.confirm('Leave without saving "' + (draft.name || ({ voices: 'this voice', effects: 'this sound', people: 'this character' }[kind])) + '"?'); };
   // pick(item) opens a saved one; pick(null) starts a new one
   V.shelf = function (box, kind, draft, dirty, pick) {
     box.innerHTML = '';

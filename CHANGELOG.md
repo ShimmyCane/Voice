@@ -16,6 +16,12 @@ Not adopted, kept on the unmerged branch `claude/smoother-voice`: an audio maker
 
 Tip: ⚙️ "Story voice speed" is best left on Normal. Slow, Calm and Quick stretch the recorded sound, which can make it wobble.
 
+## 0.7.0 — 2026-12-25
+- **🎭 People:** describe a person in words, get a character profile, and hear them read. The profile holds who they are, how they sound, and how each mood changes them.
+- "Copy for an AI" makes the request for any AI; paste its answer back. No key in the page. "Read with this character" reads any text, choosing moods by simple rules.
+- First character: Pip, the small, ambitious farm child (`people/farm_kid.js`).
+- `tools/perform.py`: performs a profile with VoxCPM2, a model that designs voices from words. **Written, not yet run with the model.**
+
 ## 0.6.0 — 2026-12-25
 - **The Voice Lab is now the home screen.** Three screens: 🗣️ Voices, 💥 Sounds, 📚 Stories.
 - 🗣️ Voices: pick one of 54 speakers; build an accent sound by sound (42 English sounds, each with ideas, your own symbol, or left out; everywhere, start, end, or not before a vowel), borrow another voice's melody, respell your own words; add a character (pitch, body size, ups and downs, growl, shiver, whisper, robot, old radio, echo). Save, name, download as WAV.
