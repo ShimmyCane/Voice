@@ -16,6 +16,20 @@ Not adopted, kept on the unmerged branch `claude/smoother-voice`: an audio maker
 
 Tip: ⚙️ "Story voice speed" is best left on Normal. Slow, Calm and Quick stretch the recorded sound, which can make it wobble.
 
+## 0.7.0 — 2026-12-25
+- **🎭 People:** describe a person in words, get a character profile, and hear them read. The profile holds who they are, how they sound, and how each mood changes them.
+- "Copy for an AI" makes the request for any AI; paste its answer back. No key in the page. "Read with this character" reads any text, choosing moods by simple rules.
+- First character: Pip, the small, ambitious farm child (`people/farm_kid.js`).
+- `tools/perform.py`: performs a profile with VoxCPM2, a model that designs voices from words. **Written, not yet run with the model.**
+
+## 0.6.0 — 2026-12-25
+- **The Voice Lab is now the home screen.** Three screens: 🗣️ Voices, 💥 Sounds, 📚 Stories.
+- 🗣️ Voices: pick one of 54 speakers; build an accent sound by sound (42 English sounds, each with ideas, your own symbol, or left out; everywhere, start, end, or not before a vowel), borrow another voice's melody, respell your own words; add a character (pitch, body size, ups and downs, growl, shiver, whisper, robot, old radio, echo). Save, name, download as WAV.
+- 💥 Sounds: make a story effect from up to three layers, and use it in place of any built-in effect.
+- 📚 Stories: "My voices" gives each character in an English story one of your voices. The 13 stories, their recordings, speed read and director's notes are unchanged.
+- ⚙️: move voices and sounds to another device with a code.
+- Code: `js/app.js` split into core, reader, lab, soundlab and app; the live voice worker rewritten. Long paragraphs are no longer cut off in the live voice.
+
 ## 0.5.1 — 2026-11-10
 - Page: the highlight and smooth scroll update only when the word changes (not every frame); the time text updates only when it changes; the audio link carries the version, so a new version never plays an old cached file. Note under "Story voice speed".
 - This version log and the known-issue note above.

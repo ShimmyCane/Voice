@@ -1,7 +1,7 @@
 # Voice — Schematic
 
 **Track:** A. Family play (stories for the kids on the iPad). The writing and voice-making side is a small grown-up corner inside ⚙️.
-**Status:** MVP 0.5.1 (2026-11-10, not yet device-tested). Thirteen stories on the shelf, each in English, 中文 and a third language (日本語, Español, Français, Italiano, Português, हिन्दी recorded by Kokoro; 한국어, Nederlands, Dansk and Aussie English read by the iPad voice), with a tune from that culture; 🎬 director's notes with sound effects. Story list in `story_list.md`. Decisions in `convo/`.
+**Status:** 0.7.0 (2026-12-25, not yet device-tested). The Voice Lab is the home screen (section 6e); the story shelf is one of three screens. Thirteen stories on the shelf, each in English, 中文 and a third language (日本語, Español, Français, Italiano, Português, हिन्दी recorded by Kokoro; 한국어, Nederlands, Dansk and Aussie English read by the iPad voice), with a tune from that culture; 🎬 director's notes with sound effects. Story list in `story_list.md`. Decisions in `convo/`.
 
 ## 1. The idea in one paragraph
 
@@ -93,9 +93,11 @@ All tables: RLS on, anon revoked, registered in `app_table_registry` under app `
 | 0.3 ✅ | Kokoro focus: Little Red Riding Hood (Perrault's original, with its moral) as a **script story** (cast of five Kokoro voices, tone per line, hidden notes for blocking, gestures and thoughts behind 📜). **Kokoro · live**: the model runs in the browser (worker, kokoro-js), English only. | Nothing external; the live model downloads from huggingface.co once. |
 | 0.4 ✅ | Languages and director's notes: every story in English + 中文 + a third language read by a native Kokoro voice, a synthesized tune per culture (`js/sound.js`), 🎬 director's notes (motivation, acting, sound, moves, gesture, thought) that pop open from ⚙️, sound cues that play as the story reaches the line. `story_list.md`: ten more stories planned. | Nothing external. |
 | 0.5 ✅ | **Ten more stories** (`story_list.md`): each with a cast of voices, English + 中文 + a third language, director's notes with 23 sound effects, and two new tunes (India, Brazil). | Nothing external. |
-| 0.6 | Family database: tables, bucket, sign-in, stories load live, cache on device. | Paste SQL. |
-| 0.7 | ✨ Make voice, versions and restore in the grown-up corner (Kokoro in the browser can make it, no key needed). | — |
-| 0.8 | Polish: covers, chapter stories, per-reader speed records, character voices. | Feedback notes. |
+| 0.6 ✅ | **Voice Lab** (section 6e): own accents, characters, Sound Lab, my voices in the English stories. | Nothing external; the model downloads once. |
+| 0.7 ✅ | **Characters** (section 6f): description to profile to reading. VoxCPM2 script written, not run. | huggingface.co and a GPU for VoxCPM2. |
+| 0.8 | Family database: tables, bucket, sign-in, stories load live, cache on device. | Paste SQL. |
+| 0.9 | ✨ Make voice, versions and restore in the grown-up corner (Kokoro in the browser can make it, no key needed). | — |
+| 1.0 | Polish: covers, chapter stories, per-reader speed records, character voices. | Feedback notes. |
 
 ## 6b. Listening test (0.2)
 
@@ -122,6 +124,31 @@ The `cast` track reads each line in its speaker's voice: Narrator `bm_fable`, Mo
 - **Tunes:** japan (koto, *in* scale), korea (gayageum pentatonic), china (guzheng pentatonic), france (musette waltz), spain (Phrygian guitar), italy (mandolin tremolo), netherlands (barrel organ), australia (didgeridoo and clapsticks). They play softly while a story plays; ⚙️ → 🎵.
 - **Voices for each language:** Kokoro covers en, zh, ja, fr, es, it, pt, hi. Korean, Dutch, Danish and Australian English fall back to the iPad voice for that language. Live Kokoro is English only.
 - **0.5 additions:** sound effects now also include whistle, cheer, snore, bubbles, drip, clink, trumpet, chirp, roar, crunch and fiddle; tunes also india (raga-style pluck over a drone) and brazil (samba-style guitar and shaker). Speed read splits words into whole letters (grapheme clusters) so Hindi vowel signs and French accents never separate from their letter, and the Hindi danda (।) ends a sentence.
+
+## 6e. Voice Lab (0.6)
+
+```
+typed line -> my words (respell) -> speech sounds -> accent (swap sounds) -> Kokoro (speaker + borrowed melody) -> character -> play
+              js/accent.js          live_worker.js   js/accent.js           live_worker.js                        js/fx.js
+```
+
+- **Speaker:** any of the 54 Kokoro voices. Packs come from jsDelivr (`kokoro-js@1.2.1/voices`), then huggingface.co, and are cached.
+- **Accent:** no presets, by Jimmy's choice ("Build my own"). One rule per English sound: what it becomes and where. The model silently drops symbols it does not know, so the editor refuses them (`KNOWN` in `js/accent.js`).
+- **Melody:** a Kokoro voice is 256 numbers, 128 for tone and 128 for rhythm and pitch. Only the second half is mixed. Measured: the length and pitch follow the borrowed voice, the tone colour stays.
+- **Character:** pitch and body size are independent (PSOLA). Whisper uses linear prediction. Finished model audio is kept, so moving a slider does not wait for the model.
+- **Sound Lab:** up to three layers of tone or noise. `settings.sfxSwap` maps a built-in effect name to a made one.
+- **Storage:** `voice.lab` on the device (voices and effects), drafts in `voice.settings`. Moving devices is by a pasted code until the family database exists.
+
+## 6f. Characters (0.7)
+
+```
+description -> AI as voice director -> character profile -+-> Kokoro in the browser   (sketch: pitch, speed, loudness, pauses)
+                                       js/profile.js      +-> VoxCPM2, tools/perform.py (design the voice, then act each line)
+```
+
+- The profile does not depend on an engine, so a better model can be swapped in without rewriting characters.
+- **Why VoxCPM2:** its documentation offers both voice design from words and cloning with style notes, so one designed person can be kept while the mood changes. Qwen3-TTS has design and cloning, but its cloning call takes no style note. Kokoro has fixed speakers and no feeling. VoxCPM2 is 2B, Apache 2.0, about 8 GB of GPU memory; its makers say results vary from run to run, hence several candidates to choose from.
+- **Not training from scratch:** VoxCPM2 was trained on over 2 million hours of speech. If it falls short, the next step is fine-tuning it (it supports LoRA) on licensed acted speech.
 
 ## 7. Not in scope (for now)
 

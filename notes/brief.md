@@ -1,18 +1,28 @@
 # Voice — AI Brief
 
-**Updated:** 2026-11-10 (moved from `ShimmyCane/Index`, `04 AI/Voice/brief.md`)
-**Status:** MVP 0.5.1, not device-tested by Claude. Thirteen stories. **Known issue: the audio is expected to be problematic on some devices** (see `CHANGELOG.md`). Open questions in `convo/convo v0.6.md`, `v0.5.md`, `v0.4.md`.
+**Updated:** 2026-12-25 (moved from `ShimmyCane/Index`, `04 AI/Voice/brief.md`)
+**Status:** 0.7.0, not device-tested by Claude. Voice Lab is the home screen; thirteen stories. **Known issue: the audio is expected to be problematic on some devices** (see `CHANGELOG.md`). Open questions in `convo/convo v0.6.md`, `v0.5.md`, `v0.4.md`.
 **Track:** A. Family play.
 
 ## Goal
 A story shelf for the kids on the iPad. Stories play in natural Kokoro voices, either made ahead of time or made live in the browser. Read along with word highlight, speed read (RSVP), and script stories with a cast and hidden stage notes.
 
 ## Architecture
-- Plain HTML/CSS/JS, no build: `index.html`, `css/style.css`, `js/app.js`, `js/live.js`, `js/live_worker.js`, `lib/kokoro.web.js`.
+- Plain HTML/CSS/JS, no build. File map in `CLAUDE.md`.
 - Story = `stories/<id>.js`. Plain stories use `paragraphs`; script stories use `script` (lines: who, text, tone, speed, notes) and `cast` (name, icon, Kokoro voice). Audio = `stories/<id>.audio.js` + `audio/<id>.<voice>.mp3`; the track key `kokoro:cast` means one voice per speaker.
 - Baker `tools/make_kokoro.py` (kokoro-onnx, npm weights). It owns the tokens and stores `source` so stale audio is detected.
 - Live: a module worker imports the vendored kokoro-js and loads the model from huggingface.co (q8 on WASM, fp32 on WebGPU). The page asks for one line at a time, makes three lines ahead, plays with Web Audio, and estimates the highlight per line. English only.
-- Planned: 0.4 Family database, 0.5 make and save audio from the browser (no key).
+- Planned: 0.7 Family database, 0.8 make and save audio from the browser (no key).
+
+## 0.7 Characters (2026-12-25)
+- Design: `schematic.md` 6f. Verified in headless Chromium: request text, a pasted answer, three bad answers refused, out-of-range values clamped, save, move by code, open in Lab, reading with line marker, WAV; three widths with no errors. Pip's moods measured at 236 to 261 Hz and 2.17 to 2.65 s for one line.
+- Unverified: listening; an answer from an outside AI (the test used a hand-written one); **`tools/perform.py` has only had a dry run**. The environment that allows huggingface.co could not be switched to because its name has brackets.
+
+## 0.6 Voice Lab (2026-12-25)
+- Asked for: rewrite around tweaking voices, new accents and sounds. Jimmy's answers are in `convo/convo v0.8.md`. Design: `schematic.md` 6e. File map: `CLAUDE.md`.
+- Verified (headless Chromium, real model weights and voices from npm): 390, 768 and 1180 px, no horizontal scroll, zero errors; accent edits reach the speech; borrowed melody; save, reload, delete, move by code, damaged codes; a saved voice reads its part in a story and pause holds; offline message; WAV; effect swap; all 39 story files open, one recording plays with highlight.
+- Measured on two voices: body size moves the voice's resonances by 0.6 octave each way with pitch unchanged, and pitch leaves them alone. One line took 12.5 s the first time (3 s of speech, slow cloud machine); a character change after that took 75 ms.
+- Unverified: **nobody has listened to any of it**; real iPad (speed, memory, Safari); WebGPU; the real huggingface.co and jsDelivr hosts (blocked here, served from npm copies with a rebuilt tokenizer file).
 
 ## 0.4 additions
 - Story groups (`group`), translations line by line with `notesFrom`, `paraNotes` for prose stories. Languages: en, zh, ja, fr, es now; the baker also knows it, pt, hi (espeak via kokoro-onnx) and ja (misaki[ja] + fugashi; particles, endings and closing quotes join the word before).
@@ -40,5 +50,6 @@ A story shelf for the kids on the iPad. Stories play in natural Kokoro voices, e
 - Zero-shot: more recordings do not add up to a training percentage (see `notes/progress_2026-12-01.md`).
 
 ## Next steps
+1. Jimmy tries the Voice Lab on the iPad and answers `convo/convo v0.8.md`.
 1. Jimmy listens to the new narrations and answers `convo/convo v0.6.md`, `v0.5.md` and `v0.4.md`.
-2. Turn on GitHub Pages; give the fisherman a cast; 0.5 database.
+2. Turn on GitHub Pages; give the fisherman a cast; 0.7 database.

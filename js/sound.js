@@ -4,6 +4,8 @@
    VoiceSound.music(style)         start a soft looping tune: japan korea china india france spain italy netherlands brazil australia
    VoiceSound.stopMusic()          stop the tune
    VoiceSound.setLevels(sfx, mus)  0..1 volumes
+   VoiceSound.playMade(effect)     play an effect made in the Lab (up to three layers); render(effect) gives its samples
+   VoiceSound.swap                 set by the page: name -> a made effect to play in its place, or null
    The context is created on the first call, which must come from a tap (iPad rule). */
 (function () {
   'use strict';
@@ -128,6 +130,42 @@
         o.connect(f); f.connect(g); g.connect(musBus); o.start(t); o.stop(t + d + 0.05); l.start(t); l.stop(t + d); }
       if (b % 2 === 0 || b === 5) noise(t, 0.05, 0.4, 'bandpass', 2500, 5, musBus); } }
   };
+  /* ---- effects made in the Lab: plain numbers in, sound out ---- */
+  var SOURCES = [['sine', 'Smooth'], ['triangle', 'Soft'], ['sawtooth', 'Buzzy'], ['square', 'Hollow'], ['noise', 'Windy']];
+  //            lowest, highest, starting value
+  var LAYER = { from: [30, 6000, 440], to: [30, 6000, 440], len: [0.03, 3, 0.5], fade: [0, 100, 5], wobRate: [0.5, 40, 6], wobDepth: [0, 100, 0], bright: [150, 12000, 12000],
+    repeats: [1, 12, 1], gap: [0.03, 1.5, 0.25], delay: [0, 2, 0], vol: [0, 100, 70] };
+  function made(c, e, t0, noiseB, out) {
+    var end = t0, bus = c.createGain(); bus.connect(out);
+    if (e.echo) { var dl = c.createDelay(1), fb = c.createGain(), wet = c.createGain(); dl.delayTime.value = 0.19; fb.gain.value = 0.2 + e.echo / 200; wet.gain.value = e.echo / 130; bus.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(out); }
+    e.layers.forEach(function (l) {
+      for (var i = 0; i < Math.round(l.repeats); i++) {
+        var t = t0 + l.delay + i * l.gap, stop = t + l.len, g = c.createGain(), lp = c.createBiquadFilter(), src, pitch, a = Math.max(0.004, l.len * l.fade / 110), peak = Math.max(0.0002, l.vol / 100 * (l.src === 'sawtooth' || l.src === 'square' ? 0.7 : l.src === 'noise' ? 2.6 : 1.1));
+        if (l.src === 'noise') {
+          src = c.createBufferSource(); src.buffer = noiseB; src.loop = true;
+          var bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.2; pitch = bp.frequency; src.connect(bp); bp.connect(lp);
+        } else { src = c.createOscillator(); src.type = l.src; pitch = src.frequency; src.connect(lp); }
+        pitch.setValueAtTime(l.from, t); pitch.exponentialRampToValueAtTime(l.to, stop);
+        if (l.wobDepth) { var o = c.createOscillator(), og = c.createGain(); o.frequency.value = l.wobRate; og.gain.value = Math.min(l.from, l.to) * l.wobDepth / 220; o.connect(og); og.connect(pitch); o.start(t); o.stop(stop); }
+        lp.type = 'lowpass'; lp.frequency.value = l.bright; lp.connect(g); g.connect(bus);
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, Math.max(stop, t + a + 0.01));
+        src.start(t); src.stop(stop + 0.03); if (stop > end) end = stop;
+      }
+    });
+    return end + (e.echo ? 0.4 + e.echo / 70 : 0.05);
+  }
+  var playingMade = null;
+  function stopMade() { if (playingMade) { playingMade.disconnect(); playingMade = null; } }
+  function playMade(e) { ac(); stopMade(); playingMade = ctx.createGain(); playingMade.connect(sfxBus); var t = ctx.currentTime + 0.02; return made(ctx, e, t, noiseBuf, playingMade) - t; }
+  function render(e) {      // -> Promise of { audio, rate }
+    var rate = 44100, OC = window.OfflineAudioContext || window.webkitOfflineAudioContext, last = 0;
+    e.layers.forEach(function (l) { last = Math.max(last, l.delay + (Math.round(l.repeats) - 1) * l.gap + l.len); });
+    var c = new OC(1, Math.ceil(rate * (last + (e.echo ? 0.4 + e.echo / 70 : 0.05))), rate), nb = c.createBuffer(1, rate * 2, rate), d = nb.getChannelData(0);
+    for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    var g = c.createGain(); g.gain.value = 0.5; g.connect(c.destination); made(c, e, 0, nb, g);
+    return new Promise(function (ok, no) { c.oncomplete = function (ev) { ok({ audio: ev.renderedBuffer.getChannelData(0), rate: rate }); }; var p = c.startRendering(); if (p && p.catch) p.catch(no); });
+  }
+
   var tune = null;
   function music(style) {
     var st = STYLES[style]; if (!st) return;
@@ -143,7 +181,8 @@
 
   window.VoiceSound = {
     unlock: function () { try { ac(); } catch (e) { /* no Web Audio */ } },
-    sfx: function (name) { if (!SFX[name]) return; ac(); SFX[name](ctx.currentTime + 0.02); },
+    SOURCES: SOURCES, LAYER: LAYER, playMade: playMade, stopMade: stopMade, render: render, swap: null,
+    sfx: function (name) { if (!SFX[name]) return; var mine = window.VoiceSound.swap && window.VoiceSound.swap(name); if (mine) { playMade(mine); return; } ac(); SFX[name](ctx.currentTime + 0.02); },
     music: music,
     stopMusic: stopMusic,
     playing: function () { return tune ? tune.style : ''; },

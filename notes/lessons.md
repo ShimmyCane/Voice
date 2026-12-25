@@ -24,3 +24,9 @@
 22. **Chatterbox needs `setuptools<81`.** Without `pkg_resources`, the watermark module falls back to `None` and generation fails late, with an unhelpful `TypeError`.
 23. **Hugging Face downloads need several proxy hosts.** `huggingface.co`, both `cdn-lfs` hosts, `cas-bridge` and `cas-server` (`xethub.hf.co`), and `us.aws.cdn.hf.co` each had to be allowed one at a time. `HF_HUB_DISABLE_XET=1` did not avoid the CDN.
 24. **Filter script lines, not text fields.** A regex on every `"text"` matched director's notes too, so the first run narrated "jungle birds". Match only the `{"who": ...` entries.
+25. **kokoro-js hides its text-to-sounds step.** Build a second `KokoroTTS(null, fakeTokenizer)`; the fake tokenizer receives the IPA. It works before the model is downloaded, so the accent editor is instant.
+26. **Kokoro voices split in two.** Numbers 0 to 127 are tone, 128 to 255 rhythm and pitch. Mixing only the second half borrows a melody and keeps the speaker.
+27. **Kokoro drops unknown symbols without an error** (ʀ, ʑ, ɦ, ʉ and others). Check typed sounds against the model's list.
+28. **Average brightness is a poor test of voice size.** It gave the wrong direction for one voice. Line up the smoothed spectrum on a log-frequency scale instead, and check the method on tape-speed copies first.
+29. **A hash that equals an element id makes the browser scroll to it.** Screen ids are `labPage` and `soundPage`, not `lab` and `sounds`.
+30. **Give a worker the same `?v=` as the page.** Otherwise an iPad can pair a new page with an old cached worker.

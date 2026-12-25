@@ -3,13 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Voice · Stories</title>
-<link rel="stylesheet" href="css/style.css?v=0.5.1">
+<title>Voice Lab</title>
+<link rel="stylesheet" href="css/style.css?v=0.7.0">
 </head>
 <body>
 <header class="top">
   <button class="back" id="back" type="button" aria-label="Back to the stories" hidden>←</button>
-  <h1 id="title">🎙️ Stories</h1>
+  <h1 id="title">🎙️ Voice Lab</h1>
+  <nav class="seg nav" id="nav" aria-label="Screens">
+    <a href="#lab" data-go="lab">🗣️ Voices</a>
+    <a href="#people" data-go="people">🎭 People</a>
+    <a href="#sounds" data-go="sounds">💥 Sounds</a>
+    <a href="#stories" data-go="stories">📚 Stories</a>
+  </nav>
   <div class="seg modeSeg" id="modeSeg" hidden>
     <button type="button" data-mode="read">📖 <span>Read along</span></button>
     <button type="button" data-mode="speed">⚡ <span>Speed read</span></button>
@@ -23,17 +29,96 @@
     <button type="button" class="notesBtn" id="notesToggle" aria-pressed="false">🎬 <span>Director's notes</span></button>
   </div>
 
-  <!-- Home: the story shelf -->
-  <section id="home" class="shelf" aria-label="Stories"></section>
+  <!-- Home: the Voice Lab (js/lab.js) -->
+  <section id="labPage" class="lab" aria-label="Voice Lab">
+    <div class="chips shelfRow" id="labShelf"></div>
+    <div class="labGrid">
+      <div class="card2 stage2">
+        <div class="who"><button class="face" id="labIcon" type="button" aria-label="Choose a face" aria-expanded="false" aria-controls="labIcons">🙂</button>
+          <input id="labName" type="text" maxlength="30" placeholder="Name this voice" aria-label="Name"></div>
+        <div class="icons" id="labIcons" hidden></div>
+        <textarea id="labText" rows="3" maxlength="600" aria-label="What should it say?"></textarea>
+        <div class="chips" id="labLines"></div>
+      </div>
+      <div class="card2">
+        <div class="seg tabs" id="labTabs">
+          <button type="button" data-tab="speaker">🗣️ Speaker</button><button type="button" data-tab="accent">🌍 Accent</button><button type="button" data-tab="character">🎭 Character</button>
+        </div>
+        <div class="tool" id="labTool"></div>
+      </div>
+    </div>
+    <div class="player labBar">
+      <button class="big" id="labPlay" type="button" aria-label="Say it">▶</button>
+      <button class="btn" id="labPlain" type="button" aria-label="Hear it before your changes">👂 <span>Before</span></button>
+      <button class="btn save" id="labSave" type="button">💾 Save</button>
+      <button class="btn" id="labWav" type="button" aria-label="Download the recording" disabled>⬇️</button>
+      <span class="barMsg" id="labStatus" role="status"></span>
+    </div>
+  </section>
+
+  <!-- Characters (js/people.js) -->
+  <section id="peoplePage" class="lab" aria-label="Characters" hidden>
+    <div class="chips shelfRow" id="pplShelf"></div>
+    <div class="labGrid">
+      <div class="card2">
+        <h3 class="first">1. Who are they?</h3>
+        <textarea id="pplAbout" rows="3" maxlength="600" placeholder="Small, ambitious and innocent. Came from the farmland and wants to show off." aria-label="Describe the person"></textarea>
+        <h3>2. What should they read?</h3>
+        <textarea id="pplText" rows="3" maxlength="20000" placeholder="Leave empty and they introduce themselves" aria-label="Text to read"></textarea>
+        <div class="row"><button id="pplCopy" type="button">📋 Copy for an AI</button><button id="pplRead" type="button">📖 Read with this character</button></div>
+        <h3>3. Paste the AI's answer</h3>
+        <textarea id="pplAnswer" rows="2" aria-label="The AI's answer"></textarea>
+        <div class="row"><button id="pplUse" type="button">✨ Meet them</button></div>
+        <p class="hint" id="pplMsg" role="status"></p>
+      </div>
+      <div class="card2"><div id="pplCard"></div><h3>The reading</h3><div id="pplLines"></div></div>
+    </div>
+    <div class="player labBar">
+      <button class="big" id="pplPlay" type="button" aria-label="Read it">▶</button>
+      <button class="btn save" id="pplSave" type="button">💾 Save</button>
+      <button class="btn" id="pplWav" type="button" aria-label="Download the whole reading">⬇️</button>
+      <span class="barMsg" id="pplStatus" role="status"></span>
+    </div>
+  </section>
+
+  <!-- Sound Lab (js/soundlab.js) -->
+  <section id="soundPage" class="lab" aria-label="Sound Lab" hidden>
+    <div class="chips shelfRow" id="sndShelf"></div>
+    <div class="labGrid">
+      <div class="card2 stage2">
+        <div class="who"><button class="face" id="sndIcon" type="button" aria-label="Choose a picture" aria-expanded="false" aria-controls="sndIcons">💥</button>
+          <input id="sndName" type="text" maxlength="30" placeholder="Name this sound" aria-label="Name"></div>
+        <div class="icons" id="sndIcons" hidden></div>
+        <h3>Start from</h3>
+        <div class="tiles small" id="sndStart"></div>
+        <h3>Use it in the stories for</h3>
+        <div id="sndUse"></div>
+      </div>
+      <div class="card2">
+        <div class="seg tabs" id="sndLayers"></div>
+        <div class="tool" id="sndTool"></div>
+      </div>
+    </div>
+    <div class="player labBar">
+      <button class="big" id="sndPlay" type="button" aria-label="Play">▶</button>
+      <button class="btn save" id="sndSave" type="button">💾 Save</button>
+      <button class="btn" id="sndWav" type="button" aria-label="Download the sound">⬇️</button>
+      <span class="barMsg" id="sndStatus" role="status"></span>
+    </div>
+  </section>
+
+  <!-- The story shelf (js/reader.js) -->
+  <section id="shelf" class="shelf" aria-label="Stories" hidden></section>
 
   <!-- Story: read along -->
   <section id="read" class="story" hidden>
     <section class="panel" data-panel="voices">
       <button class="panelHead" type="button" aria-expanded="false" aria-controls="voices-body">
-        <span class="panelIcon">🎧</span><span class="panelTitle">Compare voices</span><span class="panelMark">▸</span>
+        <span class="panelIcon">🎧</span><span class="panelTitle">Choose the voice</span><span class="panelMark">▸</span>
       </button>
       <div class="panelBody" id="voices-body" hidden>
         <div class="voiceList" id="voiceList"></div>
+        <div class="castPick" id="castPick" hidden></div>
         <p class="hint" id="voiceHint"></p>
         <p class="liveStatus" id="liveStatus" hidden>Tap ▶ to load the live voice.</p>
       </div>
@@ -91,12 +176,20 @@
   <div class="setting"><label>Story voice speed</label>
     <div class="seg" data-key="rate"><button data-v="0.8">Slow</button><button data-v="0.9">Calm</button><button data-v="1">Normal</button><button data-v="1.1">Quick</button></div>
     <p class="hint">Normal is best for the recorded voices. Slow, Calm and Quick stretch the sound, which can make it wobble.</p></div>
-  <div class="setting"><label>Kokoro live engine</label>
+  <div class="setting"><label>Voice maker</label>
     <div class="seg" data-key="liveEngine"><button data-v="wasm">Small</button><button data-v="webgpu">Fast</button></div>
     <p class="hint">Small: 92 MB, works everywhere, slower. Fast: 326 MB, needs WebGPU (newer iPads and Chrome). Downloaded once, then kept by the browser.</p></div>
   <div class="setting"><label>iPad voice (English)</label><select id="voiceEn"></select></div>
   <div class="setting"><label>iPad voice (中文)</label><select id="voiceZh"></select>
     <p class="hint">Better iPad voices: Settings → Accessibility → Spoken Content → Voices, download one marked Premium or Enhanced, then reload.</p></div>
+
+  <section class="notesBox">
+    <h3>📦 Move my voices and sounds</h3>
+    <p class="hint">Copy the code here, then paste it in Voice on another device.</p>
+    <textarea id="codeText" rows="2" placeholder="Paste a code" aria-label="Voice code"></textarea>
+    <div class="row"><button id="codeCopy" type="button">Copy mine</button><button id="codeAdd" type="button">Add this code</button></div>
+    <p class="hint" id="codeMsg" role="status"></p>
+  </section>
 
   <section class="notesBox" id="notesBox">
     <h3>📝 Notes for improvement</h3>
@@ -107,88 +200,97 @@
     <ul id="noteList" class="noteList"></ul>
   </section>
 
-  <div class="setting"><label>Database</label><p class="hint">💾 This device only. Family sign-in, saved stories and versions come in 0.3.</p></div>
+  <div class="setting"><label>Database</label><p class="hint">💾 This device only. Family sign-in and shared voices come later.</p></div>
   <label class="toggle"><input type="checkbox" id="showErrors"> Show errors</label>
-  <p class="info">Voice 0.5.1 · stories and audio bundled with the page · live voice: Kokoro-82M (Apache 2.0) via kokoro-js</p>
+  <p class="info">Voice 0.7.0 · stories and audio bundled with the page · live voice: Kokoro-82M (Apache 2.0) via kokoro-js</p>
 </aside>
 <div id="errorsPanel" class="errorsPanel" hidden></div>
 
-<script src="stories/fisherman.js?v=0.5.1"></script>
-<script src="stories/fisherman.audio.js?v=0.5.1"></script>
-<script src="stories/fisherman_zh.js?v=0.5.1"></script>
-<script src="stories/fisherman_zh.audio.js?v=0.5.1"></script>
-<script src="stories/fisherman_ja.js?v=0.5.1"></script>
-<script src="stories/fisherman_ja.audio.js?v=0.5.1"></script>
-<script src="stories/wolf_en.js?v=0.5.1"></script>
-<script src="stories/wolf_en.audio.js?v=0.5.1"></script>
-<script src="stories/wolf_zh.js?v=0.5.1"></script>
-<script src="stories/wolf_zh.audio.js?v=0.5.1"></script>
-<script src="stories/wolf_es.js?v=0.5.1"></script>
-<script src="stories/wolf_es.audio.js?v=0.5.1"></script>
-<script src="stories/red_hood.js?v=0.5.1"></script>
-<script src="stories/red_hood.audio.js?v=0.5.1"></script>
-<script src="stories/red_hood_zh.js?v=0.5.1"></script>
-<script src="stories/red_hood_zh.audio.js?v=0.5.1"></script>
-<script src="stories/red_hood_fr.js?v=0.5.1"></script>
-<script src="stories/red_hood_fr.audio.js?v=0.5.1"></script>
-<script src="stories/tortoise_hare.js?v=0.5.1"></script>
-<script src="stories/tortoise_hare.audio.js?v=0.5.1"></script>
-<script src="stories/tortoise_hare_zh.js?v=0.5.1"></script>
-<script src="stories/tortoise_hare_zh.audio.js?v=0.5.1"></script>
-<script src="stories/tortoise_hare_au.js?v=0.5.1"></script>
-<script src="stories/urashima.js?v=0.5.1"></script>
-<script src="stories/urashima.audio.js?v=0.5.1"></script>
-<script src="stories/urashima_zh.js?v=0.5.1"></script>
-<script src="stories/urashima_zh.audio.js?v=0.5.1"></script>
-<script src="stories/urashima_ja.js?v=0.5.1"></script>
-<script src="stories/urashima_ja.audio.js?v=0.5.1"></script>
-<script src="stories/sun_moon.js?v=0.5.1"></script>
-<script src="stories/sun_moon.audio.js?v=0.5.1"></script>
-<script src="stories/sun_moon_zh.js?v=0.5.1"></script>
-<script src="stories/sun_moon_zh.audio.js?v=0.5.1"></script>
-<script src="stories/sun_moon_ko.js?v=0.5.1"></script>
-<script src="stories/stone_soup.js?v=0.5.1"></script>
-<script src="stories/stone_soup.audio.js?v=0.5.1"></script>
-<script src="stories/stone_soup_zh.js?v=0.5.1"></script>
-<script src="stories/stone_soup_zh.audio.js?v=0.5.1"></script>
-<script src="stories/stone_soup_fr.js?v=0.5.1"></script>
-<script src="stories/stone_soup_fr.audio.js?v=0.5.1"></script>
-<script src="stories/dike_boy.js?v=0.5.1"></script>
-<script src="stories/dike_boy.audio.js?v=0.5.1"></script>
-<script src="stories/dike_boy_zh.js?v=0.5.1"></script>
-<script src="stories/dike_boy_zh.audio.js?v=0.5.1"></script>
-<script src="stories/dike_boy_nl.js?v=0.5.1"></script>
-<script src="stories/pinocchio.js?v=0.5.1"></script>
-<script src="stories/pinocchio.audio.js?v=0.5.1"></script>
-<script src="stories/pinocchio_zh.js?v=0.5.1"></script>
-<script src="stories/pinocchio_zh.audio.js?v=0.5.1"></script>
-<script src="stories/pinocchio_it.js?v=0.5.1"></script>
-<script src="stories/pinocchio_it.audio.js?v=0.5.1"></script>
-<script src="stories/ant_grasshopper.js?v=0.5.1"></script>
-<script src="stories/ant_grasshopper.audio.js?v=0.5.1"></script>
-<script src="stories/ant_grasshopper_zh.js?v=0.5.1"></script>
-<script src="stories/ant_grasshopper_zh.audio.js?v=0.5.1"></script>
-<script src="stories/ant_grasshopper_es.js?v=0.5.1"></script>
-<script src="stories/ant_grasshopper_es.audio.js?v=0.5.1"></script>
-<script src="stories/monkey_crocodile.js?v=0.5.1"></script>
-<script src="stories/monkey_crocodile.audio.js?v=0.5.1"></script>
-<script src="stories/monkey_crocodile_zh.js?v=0.5.1"></script>
-<script src="stories/monkey_crocodile_zh.audio.js?v=0.5.1"></script>
-<script src="stories/monkey_crocodile_hi.js?v=0.5.1"></script>
-<script src="stories/monkey_crocodile_hi.audio.js?v=0.5.1"></script>
-<script src="stories/lion_mouse.js?v=0.5.1"></script>
-<script src="stories/lion_mouse.audio.js?v=0.5.1"></script>
-<script src="stories/lion_mouse_zh.js?v=0.5.1"></script>
-<script src="stories/lion_mouse_zh.audio.js?v=0.5.1"></script>
-<script src="stories/lion_mouse_pt.js?v=0.5.1"></script>
-<script src="stories/lion_mouse_pt.audio.js?v=0.5.1"></script>
-<script src="stories/emperor_clothes.js?v=0.5.1"></script>
-<script src="stories/emperor_clothes.audio.js?v=0.5.1"></script>
-<script src="stories/emperor_clothes_zh.js?v=0.5.1"></script>
-<script src="stories/emperor_clothes_zh.audio.js?v=0.5.1"></script>
-<script src="stories/emperor_clothes_da.js?v=0.5.1"></script>
-<script src="js/sound.js?v=0.5.1"></script>
-<script src="js/live.js?v=0.5.1"></script>
-<script src="js/app.js?v=0.5.1"></script>
+<script src="stories/fisherman.js?v=0.7.0"></script>
+<script src="stories/fisherman.audio.js?v=0.7.0"></script>
+<script src="stories/fisherman_zh.js?v=0.7.0"></script>
+<script src="stories/fisherman_zh.audio.js?v=0.7.0"></script>
+<script src="stories/fisherman_ja.js?v=0.7.0"></script>
+<script src="stories/fisherman_ja.audio.js?v=0.7.0"></script>
+<script src="stories/wolf_en.js?v=0.7.0"></script>
+<script src="stories/wolf_en.audio.js?v=0.7.0"></script>
+<script src="stories/wolf_zh.js?v=0.7.0"></script>
+<script src="stories/wolf_zh.audio.js?v=0.7.0"></script>
+<script src="stories/wolf_es.js?v=0.7.0"></script>
+<script src="stories/wolf_es.audio.js?v=0.7.0"></script>
+<script src="stories/red_hood.js?v=0.7.0"></script>
+<script src="stories/red_hood.audio.js?v=0.7.0"></script>
+<script src="stories/red_hood_zh.js?v=0.7.0"></script>
+<script src="stories/red_hood_zh.audio.js?v=0.7.0"></script>
+<script src="stories/red_hood_fr.js?v=0.7.0"></script>
+<script src="stories/red_hood_fr.audio.js?v=0.7.0"></script>
+<script src="stories/tortoise_hare.js?v=0.7.0"></script>
+<script src="stories/tortoise_hare.audio.js?v=0.7.0"></script>
+<script src="stories/tortoise_hare_zh.js?v=0.7.0"></script>
+<script src="stories/tortoise_hare_zh.audio.js?v=0.7.0"></script>
+<script src="stories/tortoise_hare_au.js?v=0.7.0"></script>
+<script src="stories/urashima.js?v=0.7.0"></script>
+<script src="stories/urashima.audio.js?v=0.7.0"></script>
+<script src="stories/urashima_zh.js?v=0.7.0"></script>
+<script src="stories/urashima_zh.audio.js?v=0.7.0"></script>
+<script src="stories/urashima_ja.js?v=0.7.0"></script>
+<script src="stories/urashima_ja.audio.js?v=0.7.0"></script>
+<script src="stories/sun_moon.js?v=0.7.0"></script>
+<script src="stories/sun_moon.audio.js?v=0.7.0"></script>
+<script src="stories/sun_moon_zh.js?v=0.7.0"></script>
+<script src="stories/sun_moon_zh.audio.js?v=0.7.0"></script>
+<script src="stories/sun_moon_ko.js?v=0.7.0"></script>
+<script src="stories/stone_soup.js?v=0.7.0"></script>
+<script src="stories/stone_soup.audio.js?v=0.7.0"></script>
+<script src="stories/stone_soup_zh.js?v=0.7.0"></script>
+<script src="stories/stone_soup_zh.audio.js?v=0.7.0"></script>
+<script src="stories/stone_soup_fr.js?v=0.7.0"></script>
+<script src="stories/stone_soup_fr.audio.js?v=0.7.0"></script>
+<script src="stories/dike_boy.js?v=0.7.0"></script>
+<script src="stories/dike_boy.audio.js?v=0.7.0"></script>
+<script src="stories/dike_boy_zh.js?v=0.7.0"></script>
+<script src="stories/dike_boy_zh.audio.js?v=0.7.0"></script>
+<script src="stories/dike_boy_nl.js?v=0.7.0"></script>
+<script src="stories/pinocchio.js?v=0.7.0"></script>
+<script src="stories/pinocchio.audio.js?v=0.7.0"></script>
+<script src="stories/pinocchio_zh.js?v=0.7.0"></script>
+<script src="stories/pinocchio_zh.audio.js?v=0.7.0"></script>
+<script src="stories/pinocchio_it.js?v=0.7.0"></script>
+<script src="stories/pinocchio_it.audio.js?v=0.7.0"></script>
+<script src="stories/ant_grasshopper.js?v=0.7.0"></script>
+<script src="stories/ant_grasshopper.audio.js?v=0.7.0"></script>
+<script src="stories/ant_grasshopper_zh.js?v=0.7.0"></script>
+<script src="stories/ant_grasshopper_zh.audio.js?v=0.7.0"></script>
+<script src="stories/ant_grasshopper_es.js?v=0.7.0"></script>
+<script src="stories/ant_grasshopper_es.audio.js?v=0.7.0"></script>
+<script src="stories/monkey_crocodile.js?v=0.7.0"></script>
+<script src="stories/monkey_crocodile.audio.js?v=0.7.0"></script>
+<script src="stories/monkey_crocodile_zh.js?v=0.7.0"></script>
+<script src="stories/monkey_crocodile_zh.audio.js?v=0.7.0"></script>
+<script src="stories/monkey_crocodile_hi.js?v=0.7.0"></script>
+<script src="stories/monkey_crocodile_hi.audio.js?v=0.7.0"></script>
+<script src="stories/lion_mouse.js?v=0.7.0"></script>
+<script src="stories/lion_mouse.audio.js?v=0.7.0"></script>
+<script src="stories/lion_mouse_zh.js?v=0.7.0"></script>
+<script src="stories/lion_mouse_zh.audio.js?v=0.7.0"></script>
+<script src="stories/lion_mouse_pt.js?v=0.7.0"></script>
+<script src="stories/lion_mouse_pt.audio.js?v=0.7.0"></script>
+<script src="stories/emperor_clothes.js?v=0.7.0"></script>
+<script src="stories/emperor_clothes.audio.js?v=0.7.0"></script>
+<script src="stories/emperor_clothes_zh.js?v=0.7.0"></script>
+<script src="stories/emperor_clothes_zh.audio.js?v=0.7.0"></script>
+<script src="stories/emperor_clothes_da.js?v=0.7.0"></script>
+<script src="js/accent.js?v=0.7.0"></script>
+<script src="js/fx.js?v=0.7.0"></script>
+<script src="js/sound.js?v=0.7.0"></script>
+<script src="js/live.js?v=0.7.0"></script>
+<script src="js/profile.js?v=0.7.0"></script>
+<script src="js/core.js?v=0.7.0"></script>
+<script src="js/lab.js?v=0.7.0"></script>
+<script src="js/soundlab.js?v=0.7.0"></script>
+<script src="people/farm_kid.js?v=0.7.0"></script>
+<script src="js/people.js?v=0.7.0"></script>
+<script src="js/reader.js?v=0.7.0"></script>
+<script src="js/app.js?v=0.7.0"></script>
 </body>
 </html>
