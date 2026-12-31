@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Voice Lab</title>
-<link rel="stylesheet" href="css/style.css?v=0.8.0">
+<link rel="stylesheet" href="css/style.css?v=0.9.0">
+<link rel="stylesheet" href="css/listen.css?v=0.9.0">
 </head>
 <body>
 <header class="top">
@@ -15,6 +16,7 @@
     <a href="#people" data-go="people">🎭 People</a>
     <a href="#sounds" data-go="sounds">💥 Sounds</a>
     <a href="#stories" data-go="stories">📚 Stories</a>
+    <a href="#listen" data-go="listen">👂 Listen</a>
   </nav>
   <div class="seg modeSeg" id="modeSeg" hidden>
     <button type="button" data-mode="read">📖 <span>Read along</span></button>
@@ -105,6 +107,37 @@
       <button class="btn save" id="sndSave" type="button">💾 Save</button>
       <button class="btn" id="sndWav" type="button" aria-label="Download the sound">⬇️</button>
       <span class="barMsg" id="sndStatus" role="status"></span>
+    </div>
+  </section>
+
+  <!-- 👂 Listen to a learner (js/listen_page.js) -->
+  <section id="listenPage" class="lab" aria-label="Listen" hidden>
+    <div class="labGrid">
+      <div class="card2">
+        <p class="lisSafe">🔒 The sound stays on this device. It is not saved and not sent.</p>
+        <h3>Which language?</h3>
+        <select id="lisLang" aria-label="Language"></select>
+        <h3>Reading aloud? <small>(you can skip this)</small></h3>
+        <div class="lisPick"><select id="lisStory" aria-label="Choose a story"></select><select id="lisLine" aria-label="Choose a line" hidden></select></div>
+        <textarea id="lisTarget" rows="3" maxlength="20000" placeholder="What they were meant to read" aria-label="What they were meant to read"></textarea>
+        <div class="row"><button id="lisAgain" type="button" hidden>🔄 Listen again</button></div>
+        <p class="hint" id="lisSize"></p>
+      </div>
+      <div class="card2">
+        <div id="lisBusy" hidden><div class="progress"><div id="lisBar"></div></div></div>
+        <p id="lisEmpty" class="lisNone">Tap 🎤 and let them talk or read. Or open a recording.</p>
+        <div id="lisOut"></div>
+        <textarea id="lisText" rows="8" readonly hidden aria-label="The text to copy"></textarea>
+      </div>
+    </div>
+    <div class="player labBar">
+      <button class="big" id="lisRec" type="button" aria-label="Record">🎤</button>
+      <button class="mid" id="lisPlay" type="button" aria-label="Hear it" disabled>▶</button>
+      <button class="btn" id="lisOpen" type="button">📂 <span>Open</span></button>
+      <button class="btn save" id="lisCopy" type="button" disabled>📋 Copy</button>
+      <div class="lisMeter" id="lisMeter" hidden><div id="lisLevel"></div></div>
+      <span class="barMsg" id="lisStatus" role="status"></span>
+      <input id="lisFile" type="file" accept="audio/*,video/mp4,.wav,.mp3,.m4a,.webm,.ogg" hidden>
     </div>
   </section>
 
@@ -203,97 +236,107 @@
 
   <div class="setting"><label>Database</label><p class="hint">💾 This device only. Family sign-in and shared voices come later.</p></div>
   <label class="toggle"><input type="checkbox" id="showErrors"> Show errors</label>
-  <p class="info">Voice 0.8.0 · stories and audio bundled with the page · live voice: Kokoro-82M (Apache 2.0) via kokoro-js</p>
+  <p class="info">Voice 0.9.0 · stories and audio bundled with the page · live voice: Kokoro-82M (Apache 2.0) via kokoro-js</p>
+  <p class="info">Finished character voices: made with <a href="https://huggingface.co/kyutai/pocket-tts">Pocket TTS</a> by Kyutai (CC BY 4.0). They start from recordings, changed in pitch, size, pace and tone, from the <a href="https://doi.org/10.7488/ds/2645">CSTR VCTK Corpus</a>, University of Edinburgh (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), and the <a href="https://huggingface.co/kyutai/tts-voices">Unmute Voice Donation Project</a> (CC0). These characters are not real people. <a href="tools/voices/voices.json">Every source</a></p>
 </aside>
 <div id="errorsPanel" class="errorsPanel" hidden></div>
 
-<script src="stories/fisherman.js?v=0.8.0"></script>
-<script src="stories/fisherman.audio.js?v=0.8.0"></script>
-<script src="stories/fisherman_zh.js?v=0.8.0"></script>
-<script src="stories/fisherman_zh.audio.js?v=0.8.0"></script>
-<script src="stories/fisherman_ja.js?v=0.8.0"></script>
-<script src="stories/fisherman_ja.audio.js?v=0.8.0"></script>
-<script src="stories/wolf_en.js?v=0.8.0"></script>
-<script src="stories/wolf_en.audio.js?v=0.8.0"></script>
-<script src="stories/wolf_zh.js?v=0.8.0"></script>
-<script src="stories/wolf_zh.audio.js?v=0.8.0"></script>
-<script src="stories/wolf_es.js?v=0.8.0"></script>
-<script src="stories/wolf_es.audio.js?v=0.8.0"></script>
-<script src="stories/red_hood.js?v=0.8.0"></script>
-<script src="stories/red_hood.audio.js?v=0.8.0"></script>
-<script src="stories/red_hood_zh.js?v=0.8.0"></script>
-<script src="stories/red_hood_zh.audio.js?v=0.8.0"></script>
-<script src="stories/red_hood_fr.js?v=0.8.0"></script>
-<script src="stories/red_hood_fr.audio.js?v=0.8.0"></script>
-<script src="stories/tortoise_hare.js?v=0.8.0"></script>
-<script src="stories/tortoise_hare.audio.js?v=0.8.0"></script>
-<script src="stories/tortoise_hare_zh.js?v=0.8.0"></script>
-<script src="stories/tortoise_hare_zh.audio.js?v=0.8.0"></script>
-<script src="stories/tortoise_hare_au.js?v=0.8.0"></script>
-<script src="stories/urashima.js?v=0.8.0"></script>
-<script src="stories/urashima.audio.js?v=0.8.0"></script>
-<script src="stories/urashima_zh.js?v=0.8.0"></script>
-<script src="stories/urashima_zh.audio.js?v=0.8.0"></script>
-<script src="stories/urashima_ja.js?v=0.8.0"></script>
-<script src="stories/urashima_ja.audio.js?v=0.8.0"></script>
-<script src="stories/sun_moon.js?v=0.8.0"></script>
-<script src="stories/sun_moon.audio.js?v=0.8.0"></script>
-<script src="stories/sun_moon_zh.js?v=0.8.0"></script>
-<script src="stories/sun_moon_zh.audio.js?v=0.8.0"></script>
-<script src="stories/sun_moon_ko.js?v=0.8.0"></script>
-<script src="stories/stone_soup.js?v=0.8.0"></script>
-<script src="stories/stone_soup.audio.js?v=0.8.0"></script>
-<script src="stories/stone_soup_zh.js?v=0.8.0"></script>
-<script src="stories/stone_soup_zh.audio.js?v=0.8.0"></script>
-<script src="stories/stone_soup_fr.js?v=0.8.0"></script>
-<script src="stories/stone_soup_fr.audio.js?v=0.8.0"></script>
-<script src="stories/dike_boy.js?v=0.8.0"></script>
-<script src="stories/dike_boy.audio.js?v=0.8.0"></script>
-<script src="stories/dike_boy_zh.js?v=0.8.0"></script>
-<script src="stories/dike_boy_zh.audio.js?v=0.8.0"></script>
-<script src="stories/dike_boy_nl.js?v=0.8.0"></script>
-<script src="stories/pinocchio.js?v=0.8.0"></script>
-<script src="stories/pinocchio.audio.js?v=0.8.0"></script>
-<script src="stories/pinocchio_zh.js?v=0.8.0"></script>
-<script src="stories/pinocchio_zh.audio.js?v=0.8.0"></script>
-<script src="stories/pinocchio_it.js?v=0.8.0"></script>
-<script src="stories/pinocchio_it.audio.js?v=0.8.0"></script>
-<script src="stories/ant_grasshopper.js?v=0.8.0"></script>
-<script src="stories/ant_grasshopper.audio.js?v=0.8.0"></script>
-<script src="stories/ant_grasshopper_zh.js?v=0.8.0"></script>
-<script src="stories/ant_grasshopper_zh.audio.js?v=0.8.0"></script>
-<script src="stories/ant_grasshopper_es.js?v=0.8.0"></script>
-<script src="stories/ant_grasshopper_es.audio.js?v=0.8.0"></script>
-<script src="stories/monkey_crocodile.js?v=0.8.0"></script>
-<script src="stories/monkey_crocodile.audio.js?v=0.8.0"></script>
-<script src="stories/monkey_crocodile_zh.js?v=0.8.0"></script>
-<script src="stories/monkey_crocodile_zh.audio.js?v=0.8.0"></script>
-<script src="stories/monkey_crocodile_hi.js?v=0.8.0"></script>
-<script src="stories/monkey_crocodile_hi.audio.js?v=0.8.0"></script>
-<script src="stories/lion_mouse.js?v=0.8.0"></script>
-<script src="stories/lion_mouse.audio.js?v=0.8.0"></script>
-<script src="stories/lion_mouse_zh.js?v=0.8.0"></script>
-<script src="stories/lion_mouse_zh.audio.js?v=0.8.0"></script>
-<script src="stories/lion_mouse_pt.js?v=0.8.0"></script>
-<script src="stories/lion_mouse_pt.audio.js?v=0.8.0"></script>
-<script src="stories/emperor_clothes.js?v=0.8.0"></script>
-<script src="stories/emperor_clothes.audio.js?v=0.8.0"></script>
-<script src="stories/emperor_clothes_zh.js?v=0.8.0"></script>
-<script src="stories/emperor_clothes_zh.audio.js?v=0.8.0"></script>
-<script src="stories/emperor_clothes_da.js?v=0.8.0"></script>
-<script src="js/accent.js?v=0.8.0"></script>
-<script src="js/fx.js?v=0.8.0"></script>
-<script src="js/sound.js?v=0.8.0"></script>
-<script src="js/live.js?v=0.8.0"></script>
-<script src="js/profile.js?v=0.8.0"></script>
-<script src="js/people_space.js?v=0.8.0"></script>
-<script src="js/invent.js?v=0.8.0"></script>
-<script src="js/core.js?v=0.8.0"></script>
-<script src="js/lab.js?v=0.8.0"></script>
-<script src="js/soundlab.js?v=0.8.0"></script>
-<script src="people/farm_kid.js?v=0.8.0"></script>
-<script src="js/people.js?v=0.8.0"></script>
-<script src="js/reader.js?v=0.8.0"></script>
-<script src="js/app.js?v=0.8.0"></script>
+<script src="stories/fisherman.js?v=0.9.0"></script>
+<script src="stories/fisherman.audio.js?v=0.9.0"></script>
+<script src="stories/fisherman_zh.js?v=0.9.0"></script>
+<script src="stories/fisherman_zh.audio.js?v=0.9.0"></script>
+<script src="stories/fisherman_ja.js?v=0.9.0"></script>
+<script src="stories/fisherman_ja.audio.js?v=0.9.0"></script>
+<script src="stories/wolf_en.js?v=0.9.0"></script>
+<script src="stories/wolf_en.audio.js?v=0.9.0"></script>
+<script src="stories/wolf_zh.js?v=0.9.0"></script>
+<script src="stories/wolf_zh.audio.js?v=0.9.0"></script>
+<script src="stories/wolf_es.js?v=0.9.0"></script>
+<script src="stories/wolf_es.audio.js?v=0.9.0"></script>
+<script src="stories/red_hood.js?v=0.9.0"></script>
+<script src="stories/red_hood.audio.js?v=0.9.0"></script>
+<script src="stories/red_hood_zh.js?v=0.9.0"></script>
+<script src="stories/red_hood_zh.audio.js?v=0.9.0"></script>
+<script src="stories/red_hood_fr.js?v=0.9.0"></script>
+<script src="stories/red_hood_fr.audio.js?v=0.9.0"></script>
+<script src="stories/tortoise_hare.js?v=0.9.0"></script>
+<script src="stories/tortoise_hare.audio.js?v=0.9.0"></script>
+<script src="stories/tortoise_hare_zh.js?v=0.9.0"></script>
+<script src="stories/tortoise_hare_zh.audio.js?v=0.9.0"></script>
+<script src="stories/tortoise_hare_au.js?v=0.9.0"></script>
+<script src="stories/urashima.js?v=0.9.0"></script>
+<script src="stories/urashima.audio.js?v=0.9.0"></script>
+<script src="stories/urashima_zh.js?v=0.9.0"></script>
+<script src="stories/urashima_zh.audio.js?v=0.9.0"></script>
+<script src="stories/urashima_ja.js?v=0.9.0"></script>
+<script src="stories/urashima_ja.audio.js?v=0.9.0"></script>
+<script src="stories/sun_moon.js?v=0.9.0"></script>
+<script src="stories/sun_moon.audio.js?v=0.9.0"></script>
+<script src="stories/sun_moon_zh.js?v=0.9.0"></script>
+<script src="stories/sun_moon_zh.audio.js?v=0.9.0"></script>
+<script src="stories/sun_moon_ko.js?v=0.9.0"></script>
+<script src="stories/stone_soup.js?v=0.9.0"></script>
+<script src="stories/stone_soup.audio.js?v=0.9.0"></script>
+<script src="stories/stone_soup_zh.js?v=0.9.0"></script>
+<script src="stories/stone_soup_zh.audio.js?v=0.9.0"></script>
+<script src="stories/stone_soup_fr.js?v=0.9.0"></script>
+<script src="stories/stone_soup_fr.audio.js?v=0.9.0"></script>
+<script src="stories/dike_boy.js?v=0.9.0"></script>
+<script src="stories/dike_boy.audio.js?v=0.9.0"></script>
+<script src="stories/dike_boy_zh.js?v=0.9.0"></script>
+<script src="stories/dike_boy_zh.audio.js?v=0.9.0"></script>
+<script src="stories/dike_boy_nl.js?v=0.9.0"></script>
+<script src="stories/pinocchio.js?v=0.9.0"></script>
+<script src="stories/pinocchio.audio.js?v=0.9.0"></script>
+<script src="stories/pinocchio_zh.js?v=0.9.0"></script>
+<script src="stories/pinocchio_zh.audio.js?v=0.9.0"></script>
+<script src="stories/pinocchio_it.js?v=0.9.0"></script>
+<script src="stories/pinocchio_it.audio.js?v=0.9.0"></script>
+<script src="stories/ant_grasshopper.js?v=0.9.0"></script>
+<script src="stories/ant_grasshopper.audio.js?v=0.9.0"></script>
+<script src="stories/ant_grasshopper_zh.js?v=0.9.0"></script>
+<script src="stories/ant_grasshopper_zh.audio.js?v=0.9.0"></script>
+<script src="stories/ant_grasshopper_es.js?v=0.9.0"></script>
+<script src="stories/ant_grasshopper_es.audio.js?v=0.9.0"></script>
+<script src="stories/monkey_crocodile.js?v=0.9.0"></script>
+<script src="stories/monkey_crocodile.audio.js?v=0.9.0"></script>
+<script src="stories/monkey_crocodile_zh.js?v=0.9.0"></script>
+<script src="stories/monkey_crocodile_zh.audio.js?v=0.9.0"></script>
+<script src="stories/monkey_crocodile_hi.js?v=0.9.0"></script>
+<script src="stories/monkey_crocodile_hi.audio.js?v=0.9.0"></script>
+<script src="stories/lion_mouse.js?v=0.9.0"></script>
+<script src="stories/lion_mouse.audio.js?v=0.9.0"></script>
+<script src="stories/lion_mouse.captain_bram.audio.js?v=0.9.0"></script>
+<script src="stories/lion_mouse_zh.js?v=0.9.0"></script>
+<script src="stories/lion_mouse_zh.audio.js?v=0.9.0"></script>
+<script src="stories/lion_mouse_pt.js?v=0.9.0"></script>
+<script src="stories/lion_mouse_pt.audio.js?v=0.9.0"></script>
+<script src="stories/emperor_clothes.js?v=0.9.0"></script>
+<script src="stories/emperor_clothes.audio.js?v=0.9.0"></script>
+<script src="stories/emperor_clothes_zh.js?v=0.9.0"></script>
+<script src="stories/emperor_clothes_zh.audio.js?v=0.9.0"></script>
+<script src="stories/emperor_clothes_da.js?v=0.9.0"></script>
+<script src="js/accent.js?v=0.9.0"></script>
+<script src="js/fx.js?v=0.9.0"></script>
+<script src="js/sound.js?v=0.9.0"></script>
+<script src="js/live.js?v=0.9.0"></script>
+<script src="js/profile.js?v=0.9.0"></script>
+<script src="js/people_space.js?v=0.9.0"></script>
+<script src="js/invent.js?v=0.9.0"></script>
+<script src="js/core.js?v=0.9.0"></script>
+<script src="js/lab.js?v=0.9.0"></script>
+<script src="js/soundlab.js?v=0.9.0"></script>
+<script src="people/farm_kid.js?v=0.9.0"></script>
+<script src="people/farm_kid.audio.js?v=0.9.0"></script>
+<script src="people/captain_bram.js?v=0.9.0"></script>
+<script src="people/captain_bram.audio.js?v=0.9.0"></script>
+<script src="people/queen_isolde.js?v=0.9.0"></script>
+<script src="people/queen_isolde.audio.js?v=0.9.0"></script>
+<script src="js/published.js?v=0.9.0"></script>
+<script src="js/people.js?v=0.9.0"></script>
+<script src="js/listen.js?v=0.9.0"></script>
+<script src="js/listen_page.js?v=0.9.0"></script>
+<script src="js/reader.js?v=0.9.0"></script>
+<script src="js/app.js?v=0.9.0"></script>
 </body>
 </html>

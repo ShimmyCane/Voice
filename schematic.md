@@ -1,7 +1,7 @@
 # Voice — Schematic
 
 **Track:** A. Family play (stories for the kids on the iPad). The writing and voice-making side is a small grown-up corner inside ⚙️.
-**Status:** 0.8.0 (2026-12-25, not yet device-tested). The Voice Lab is the home screen (section 6e); the story shelf is one of three screens. Thirteen stories on the shelf, each in English, 中文 and a third language (日本語, Español, Français, Italiano, Português, हिन्दी recorded by Kokoro; 한국어, Nederlands, Dansk and Aussie English read by the iPad voice), with a tune from that culture; 🎬 director's notes with sound effects. Story list in `story_list.md`. Decisions in `convo/`.
+**Status:** 0.9.0 (2026-12-31, not yet device-tested). The Voice Lab is the home screen (section 6e); the story shelf is one of five screens. Character audio is made ahead of time (6g); 👂 Listen is for teachers (6h). Thirteen stories on the shelf, each in English, 中文 and a third language (日本語, Español, Français, Italiano, Português, हिन्दी recorded by Kokoro; 한국어, Nederlands, Dansk and Aussie English read by the iPad voice), with a tune from that culture; 🎬 director's notes with sound effects. Story list in `story_list.md`. Decisions in `convo/`.
 
 ## 1. The idea in one paragraph
 
@@ -96,7 +96,8 @@ All tables: RLS on, anon revoked, registered in `app_table_registry` under app `
 | 0.6 ✅ | **Voice Lab** (section 6e): own accents, characters, Sound Lab, my voices in the English stories. | Nothing external; the model downloads once. |
 | 0.7 ✅ | **Characters** (section 6f): description to profile to reading. | Nothing external. |
 | 0.8 ✅ | **Invented speakers** and one-tap characters (section 6f). | Nothing external. |
-| 0.9 | Family database: tables, bucket, sign-in, stories load live, cache on device. | Paste SQL. |
+| 0.9 ✅ | **Finished character voices** (section 6g) and **👂 Listen** (section 6h). | Python for making audio; nothing for playing it. |
+| 0.10 | Family database: tables, bucket, sign-in, stories load live, cache on device. | Paste SQL. |
 | 1.0 | ✨ Make voice, versions and restore in the grown-up corner (Kokoro in the browser can make it, no key needed). | — |
 | 1.1 | Polish: covers, chapter stories, per-reader speed records, character voices. | Feedback notes. |
 
@@ -152,11 +153,26 @@ description -+-> word list in the page (js/invent.js) -+-> character profile -> 
 - **Limit:** Kokoro takes no acting notes. Moods change speed, pitch, melody, loudness, breath and pauses, not true emotion.
 - **Ruled out:** VoxCPM2 and Qwen3-TTS (2B and 1.7B; want a GPU and a large download). Jimmy wants a light repo.
 
+## 6g. Finished character voices (0.9)
+
+```
+profile -> open clip, reshaped once per mood -> Pocket TTS, 4 to 20 takes -> pick -> nudge to pitch -> check words -> MP3 + times
+           tools/voices/                         tools/make_audio.py, tools/pocket_voice.py                       audio/, people/<id>.audio.js
+```
+
+- **Where:** on a computer, never in the visitor's browser. The model sits in git-ignored `.models/`.
+- **On the page** (`js/published.js`): a recording plays only while its text, mood and voice match the character. Otherwise Kokoro plays a draft and the page says so.
+- **Licences:** every starting clip has its source and licence in `tools/voices/voices.json`. No clip without one.
+
+## 6h. Listen (0.9)
+
+Sound -> pauses, melody and loudness (measured) + words with ums and repeats kept (Whisper base) -> one timeline -> marks, plain numbers, signs with evidence, what to practise and ask. Runs on the device and on the command line. No grade, no diagnosis, no feeling stated as a fact. Full design and results: `docs/listen.md`.
+
 ## 7. Not in scope (for now)
 
 - Live, made-on-the-spot speech for every tap (cost, delay and a key in the browser).
 - Cloning a family member's voice. Possible with some services, but it is personal biometric data: only if Jimmy asks, and never in this public repo.
-- Speech recognition (reading aloud and being checked).
+- Judging pronunciation, or giving a learner a grade (Listen does neither).
 
 ## 8. Checks before saying it works
 

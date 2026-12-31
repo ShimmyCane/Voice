@@ -16,12 +16,16 @@
 - [x] 0.8 invented speakers, and "Meet them" from plain words (2026-12-25)
 - [ ] Listen: do invented people sound real, and different from each other? Mark person numbers that sound bad
 - [x] Compared Pocket TTS, Supertonic and Kokoro on Pip's lines: Pocket chosen (2026-12-31)
-- [ ] Character audio made ahead of time with Pocket: `requirements.txt` and one command, files published with the site
-- [ ] 👂 Listen: a learner's words plus pauses, ums, repeats and tone, for a teacher
+- [x] 0.9 character audio made ahead of time with Pocket: `requirements.txt` and one command, files published with the site (2026-12-31)
+- [x] 0.9 👂 Listen: a learner's words plus pauses, ums, repeats and tone, for a teacher (2026-12-31)
+- [ ] Jimmy listens: is the new Pip right? If not: `python tools/make_audio.py pip --line N --again`, or another `clip`
+- [ ] Run `tools/make_audio.py` once on Windows
+- [ ] The captain's "Roar!" is not heard in *The Lion and the Mouse* (line 7)
+- [ ] Listen: try a real learner, a real microphone and the iPad; Chinese stumbles are often missed
 - [ ] Describe-and-go button in the page (an AI key as an Edge Function secret)
 - [ ] Listen on the iPad: do the accents and characters sound good? How long does one line take (Small and Fast)?
 - [ ] Decide: accents in the other languages (the live voice is English only)
-- [ ] 0.9 Family database: `voice_stories`, `voice_versions`, `voice_notes`, bucket `voice-audio`, sign-in, device cache
+- [ ] 0.10 Family database: `voice_stories`, `voice_versions`, `voice_notes`, bucket `voice-audio`, sign-in, device cache
 - [ ] 1.0 versions and restore (making voices in the browser is superseded: tools in the repo make them)
 - [x] Moved to its own repo, ShimmyCane/Voice (2026-11-10)
 - [ ] **Turn on GitHub Pages** for this repo (Settings → Pages → Deploy from a branch → main, / root). Link: https://shimmycane.github.io/Voice/

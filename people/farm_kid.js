@@ -11,7 +11,7 @@ window.VOICE_PEOPLE.push({
   },
   "design": "A small child of about nine with a light, bright, slightly breathy voice and a gentle country lilt. Eager and quick, with pitch that climbs when boasting and drops to a shy hush when unsure. Sincere and open, never smug.",
   "voice": {
-    "made": { "high": 90, "bright": 45, "clear": 20, "quick": 15, "person": 1 }, "english": "a", "speed": 1, "melody": "", "amount": 0,
+    "made": { "high": 90, "bright": 45, "clear": 20, "quick": 15, "person": 1 }, "clip": "p339", "english": "a", "speed": 1, "melody": "", "amount": 0,
     "rules": { "ng": { "to": "n", "where": "end" } },
     "words": [["going to", "gonna"]],
     "fx": { "size": -30, "melody": 125 }

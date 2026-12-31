@@ -1,12 +1,13 @@
 # Voice — AI Brief
 
-**Updated:** 2026-12-31 (consolidated). **Version:** 0.8.0, not tested on a real iPad.
+**Updated:** 2026-12-31. **Version:** 0.9.0, not tested on a real iPad.
 **Track:** A. Family play.
 **How to read this:** the first three sections are the current state. Everything under "History" is how it got here; where the two differ, the current state wins.
 
 ## Current state
-- **Voice Lab** (home), **Characters**, **Sound Lab**, **Stories** (13, each in three languages). Kokoro runs live in the page, English only; story recordings are made ahead of time.
-- **Decided 2026-12-31, being built (not in 0.8.0):** character audio made ahead of time with Pocket TTS by a tool in the repo, and a Listen screen for teachers. See `convo/convo v0.11.md`.
+- **Voice Lab** (home), **Characters**, **Sound Lab**, **Stories** (13, each in three languages), **Listen**. Kokoro runs live in the page, English only; story recordings are made ahead of time.
+- **Character audio** (0.9): `tools/make_audio.py`, Pocket TTS, published MP3s for Pip, Captain Bram and Queen Isolde, and one story. Design: `schematic.md` 6g.
+- **Listen** (0.9): design, results and limits in `docs/listen.md`.
 - **Limits Jimmy set:** light repo, no model weights committed, no GPU, no heavy engine; the page needs no key.
 - **Known issue:** stutter on a Windows PC, not on the iPad (`CHANGELOG.md`).
 
@@ -14,13 +15,18 @@
 - **Pocket TTS** (Kyutai, about 100M parameters, weights CC-BY-4.0). Copies a speaker from a short clip and follows the clip's mood, so one shaped clip per mood makes a character act. Pip's 8 lines: 3 of 70 words not recognised, best of 3 takes. Pitch wandered 236 to 338 Hz between lines; pace did not follow the clip. Jimmy: best "by a long shot".
 - **Supertonic 3:** 10 fixed voices, clean words, fast. Not chosen. Licence not settled (MIT in the package, another source said Open RAIL-M).
 - **Kokoro by hand:** length and pitch of single sounds can be set by rerouting two points in the model file (no change = identical output). Works in Python; not tried in the browser; not needed now.
-- **Licence rule:** the sample clip behind the first Pocket Pip is not yet shown to be free to use. No voice made from a clip is published until its licence is recorded.
+- **Licence rule:** no voice made from a clip is published until its licence is recorded. The clip behind the Pip Jimmy liked (`bria.wav`) has no confirmed licence, so it was not used; the published Pip starts from VCTK p339 (CC BY 4.0) and is similar, not the same.
+
+## 0.9 checks (2026-12-31)
+- **Verified** (headless Chromium, combined code): all five screens and 39 story files at 390, 768 and 1180 px, no errors, no sideways scroll; the three characters play their recordings with the network off; the captain's story plays with the highlight; a Chinese story plays; Listen finds the stops, the "um" and the repeat in a synthetic test clip.
+- **Measured by the tool:** words not recognised: Pip 0 of 70, Bram 0 of 29, Isolde 0 of 27, story 3 of 152. Pip 255 to 311 Hz; her mood changes are smaller than in the liked sample.
+- **Unverified:** nobody has listened; Windows and Mac; real iPad and microphone; real Chinese learners; the feeling part of Listen; the page's live download of the listener's engine (jsDelivr is blocked here).
 
 ## Next steps
-1. Finish, test and merge the character audio tool and the Listen screen; Jimmy listens to Pip.
-2. Jimmy tries the site on the iPad (open questions: `convo/convo v0.8.md` to `v0.11.md`).
+1. Jimmy listens to Pip and decides on the 0.9 pull request.
+2. Jimmy tries the site on the iPad (open questions: `convo/convo v0.8.md` to `v0.12.md`).
 3. Turn on GitHub Pages. Listen to the 26 narrations nobody has heard.
-4. Give the fisherman a cast. Family database (0.9).
+4. Give the fisherman a cast. Family database (0.10).
 
 # History
 

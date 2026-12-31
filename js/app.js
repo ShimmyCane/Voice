@@ -2,20 +2,21 @@
    in index.html (?v= tags). Plain scripts, no build. Order: accent, fx, sound, live, core, lab, soundlab, people, reader, app. */
 (function () {
   'use strict';
-  var VERSION = '0.8.0';
+  var VERSION = '0.9.0';
   var V = window.Voice, $ = V.$, settings = V.settings, save = V.save, logError = V.logError;
   V.version = VERSION;
 
   /* ---------- screens: #lab (home), #people, #sounds, #stories, #story=<id>&mode=read|speed ---------- */
-  var TITLES = { lab: '🎙️ Voice Lab', sounds: '💥 Sound Lab', people: '🎭 Characters', stories: '📚 Stories' }, screen = 'lab';
+  var TITLES = { lab: '🎙️ Voice Lab', sounds: '💥 Sound Lab', people: '🎭 Characters', stories: '📚 Stories', listen: '👂 Listen' }, screen = 'lab';
   function route() {
-    V.reader.stop(); V.labScreen.stop(); V.soundScreen.stop(); V.peopleScreen.stop();
+    V.reader.stop(); V.labScreen.stop(); V.soundScreen.stop(); V.peopleScreen.stop(); V.listenScreen.stop();
     var q = {};
     location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var a = kv.split('='); try { if (a[0]) q[a[0]] = decodeURIComponent(a[1] || ''); } catch (e) { /* a broken link: go home */ } });
     var isStory = !!q.story && V.reader.open(q.story, q.mode);
-    screen = isStory ? 'story' : q.story != null || q.stories != null ? 'stories' : q.sounds != null ? 'sounds' : q.people != null ? 'people' : 'lab';
+    screen = isStory ? 'story' : q.story != null || q.stories != null ? 'stories' : q.sounds != null ? 'sounds' : q.people != null ? 'people' : q.listen != null ? 'listen' : 'lab';
     if (!isStory) V.reader.close();
     $('labPage').hidden = screen !== 'lab'; $('soundPage').hidden = screen !== 'sounds'; $('peoplePage').hidden = screen !== 'people'; $('shelf').hidden = screen !== 'stories';
+    $('listenPage').hidden = screen !== 'listen'; if (screen === 'listen') V.listenScreen.show();
     $('back').hidden = $('modeSeg').hidden = $('storyBar').hidden = !isStory; $('nav').hidden = isStory;
     $('title').textContent = isStory ? V.reader.story().cover + ' ' + V.reader.story().title : TITLES[screen];
     V.each($('nav').children, function (a) { if (a.dataset.go === screen) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -81,7 +82,7 @@
   var NKEY = 'voice.notes', noteFilter = 'open';
   function notes() { try { return JSON.parse(localStorage.getItem(NKEY) || '[]'); } catch (e) { return []; } }
   function saveNotes(n) { try { localStorage.setItem(NKEY, JSON.stringify(n)); return true; } catch (e) { logError('Notes could not be saved on this device.'); return false; } }
-  function where() { return screen === 'story' ? V.reader.where() : screen === 'stories' ? { page: 'index.html', item: 'shelf', label: 'Story shelf' } : screen === 'sounds' ? { page: 'index.html', item: 'sounds', label: 'Sound Lab' } : screen === 'people' ? { page: 'index.html', item: 'people', label: 'Characters' } : { page: 'index.html', item: 'lab', label: 'Voice Lab' }; }
+  function where() { return screen === 'story' ? V.reader.where() : screen === 'stories' ? { page: 'index.html', item: 'shelf', label: 'Story shelf' } : screen === 'sounds' ? { page: 'index.html', item: 'sounds', label: 'Sound Lab' } : screen === 'people' ? { page: 'index.html', item: 'people', label: 'Characters' } : screen === 'listen' ? { page: 'index.html', item: 'listen', label: 'Listen' } : { page: 'index.html', item: 'lab', label: 'Voice Lab' }; }
   function updateNoteWhere() { $('noteWhere').textContent = 'About: ' + where().label; }
   function renderNotes() {
     var list = $('noteList'), all = notes();

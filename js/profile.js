@@ -2,7 +2,8 @@
    "voice" and the numbers in each mood are what you hear. "design" and each mood's "direct" say the same in plain words.
    { voiceProfile: 1, id, name, icon, about, design,
      who:     { wants, from, hides, habit },
-     voice:   a recipe as in V.cleanVoice (js/core.js),
+     voice:   a recipe as in V.cleanVoice (js/core.js); voice.clip picks the recording in tools/voices/ that the finished
+              audio starts from ('' = chosen by the traits),
      moods:   { <name>: { when, direct, speed, pitch, melody, loud, whisper, shiver, growl, pause } },   changes, not totals
      reading: [ { text, mood } ] } */
 (function (root) {

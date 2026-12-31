@@ -16,6 +16,13 @@ Not adopted, kept on the unmerged branch `claude/smoother-voice`: an audio maker
 
 Tip: ⚙️ "Story voice speed" is best left on Normal. Slow, Calm and Quick stretch the recorded sound, which can make it wobble.
 
+## 0.9.0 — 2026-12-31
+- **🎙️ Finished character voices:** Pip, Captain Bram and Queen Isolde now speak with recordings made ahead of time with Pocket TTS, and the captain reads *The Lion and the Mouse*. They play offline. Anything you change plays in the Kokoro draft voice and says so.
+- **Audio tool in the repo:** `requirements.txt` and `python tools/make_audio.py <character>` (`tools/README.md`). It downloads the model once, outside git, makes several takes of each line, checks the words and keeps the best.
+- **👂 Listen:** a teacher records or opens a learner's speech and sees the words with the pauses, ums, repeats and voice movement. Same thing on the command line: `node tools/listen.mjs`. Feelings are guesses with evidence and are not validated (`docs/listen.md`).
+- Pip's voice changed: the first Pocket sample came from a clip whose licence could not be confirmed. The new one starts from an openly licensed recording (`tools/voices/voices.json`).
+- `index_summary.html` explains the page: sections, line numbers, and what can be tuned.
+
 ## 0.8.0 — 2026-12-25
 - **✨ Invented speakers:** new people who do not exist, made from four traits (high, bright, clear, quick) and a "somebody else" button. One 34 KB table (`js/people_space.js`); no new model and no speaker files to download.
 - **✨ Meet them:** type a description and hear the person at once. It uses a word list in the page, no AI. "Copy for an AI" is still there for richer characters.
