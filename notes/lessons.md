@@ -32,3 +32,8 @@
 30. **Give a worker the same `?v=` as the page.** Otherwise an iPad can pair a new page with an old cached worker.
 31. **Look for the light route before proposing a big model.** Jimmy turned down a GPU engine; the needed variety was already inside Kokoro's 54 voices.
 32. **Fitted controls need a held-out test.** Pitch, brightness, clearness and pace passed (0.78 to 0.97); liveliness scored 0.6 and went the wrong way in use, so it is not offered as a trait.
+33. **Ask where the sound will be made before building an engine.** "Implement Pocket" was read as "run it live in the page"; Jimmy wanted a tool that makes the files, published with the site. Made ahead of time also allows several takes and picking the best. *(reusable)*
+34. **Let the owner compare by ear, on the same lines.** One set of lines in three engines settled in one reply what measurements could not. *(reusable)*
+35. **A cloning voice acts if its clip acts.** Pocket copies the mood of the reference clip, so make one clip per mood. It does not copy the pace, and its pitch drifts from line to line.
+36. **Check the licence of the sample clip, not only the model.** Example clips that come with a voice model can carry other terms, some of them non-commercial. *(reusable)*
+37. **Blocked host? Look for the same files elsewhere first.** The models were on GitHub releases while huggingface.co was closed. *(reusable)*
