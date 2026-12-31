@@ -1,0 +1,5 @@
+# For tools/make_kokoro.py (story recordings) only. It also needs Node, ffmpeg and model files: see its header.
+kokoro-onnx==0.6.1
+misaki[zh]
+misaki[ja]
+soundfile

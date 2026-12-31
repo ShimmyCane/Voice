@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 private/
 .DS_Store
+.models/
+drafts/
+.venv/
+venv/
