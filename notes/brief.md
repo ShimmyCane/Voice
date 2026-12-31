@@ -1,18 +1,53 @@
 # Voice — AI Brief
 
-**Updated:** 2026-11-10 (moved from `ShimmyCane/Index`, `04 AI/Voice/brief.md`)
-**Status:** MVP 0.5.1, not device-tested by Claude. Thirteen stories. **Known issue: the audio is expected to be problematic on some devices** (see `CHANGELOG.md`). Open questions in `convo/convo v0.6.md`, `v0.5.md`, `v0.4.md`.
+**Updated:** 2026-12-31 (consolidated). **Version:** 0.8.0, not tested on a real iPad.
 **Track:** A. Family play.
+**How to read this:** the first three sections are the current state. Everything under "History" is how it got here; where the two differ, the current state wins.
+
+## Current state
+- **Voice Lab** (home), **Characters**, **Sound Lab**, **Stories** (13, each in three languages). Kokoro runs live in the page, English only; story recordings are made ahead of time.
+- **Decided 2026-12-31, being built (not in 0.8.0):** character audio made ahead of time with Pocket TTS by a tool in the repo, and a Listen screen for teachers. See `convo/convo v0.11.md`.
+- **Limits Jimmy set:** light repo, no model weights committed, no GPU, no heavy engine; the page needs no key.
+- **Known issue:** stutter on a Windows PC, not on the iPad (`CHANGELOG.md`).
+
+## Engine findings outside Kokoro (2026-12-25, offline, CPU)
+- **Pocket TTS** (Kyutai, about 100M parameters, weights CC-BY-4.0). Copies a speaker from a short clip and follows the clip's mood, so one shaped clip per mood makes a character act. Pip's 8 lines: 3 of 70 words not recognised, best of 3 takes. Pitch wandered 236 to 338 Hz between lines; pace did not follow the clip. Jimmy: best "by a long shot".
+- **Supertonic 3:** 10 fixed voices, clean words, fast. Not chosen. Licence not settled (MIT in the package, another source said Open RAIL-M).
+- **Kokoro by hand:** length and pitch of single sounds can be set by rerouting two points in the model file (no change = identical output). Works in Python; not tried in the browser; not needed now.
+- **Licence rule:** the sample clip behind the first Pocket Pip is not yet shown to be free to use. No voice made from a clip is published until its licence is recorded.
+
+## Next steps
+1. Finish, test and merge the character audio tool and the Listen screen; Jimmy listens to Pip.
+2. Jimmy tries the site on the iPad (open questions: `convo/convo v0.8.md` to `v0.11.md`).
+3. Turn on GitHub Pages. Listen to the 26 narrations nobody has heard.
+4. Give the fisherman a cast. Family database (0.9).
+
+# History
 
 ## Goal
 A story shelf for the kids on the iPad. Stories play in natural Kokoro voices, either made ahead of time or made live in the browser. Read along with word highlight, speed read (RSVP), and script stories with a cast and hidden stage notes.
 
 ## Architecture
-- Plain HTML/CSS/JS, no build: `index.html`, `css/style.css`, `js/app.js`, `js/live.js`, `js/live_worker.js`, `lib/kokoro.web.js`.
+- Plain HTML/CSS/JS, no build. File map in `CLAUDE.md`.
 - Story = `stories/<id>.js`. Plain stories use `paragraphs`; script stories use `script` (lines: who, text, tone, speed, notes) and `cast` (name, icon, Kokoro voice). Audio = `stories/<id>.audio.js` + `audio/<id>.<voice>.mp3`; the track key `kokoro:cast` means one voice per speaker.
 - Baker `tools/make_kokoro.py` (kokoro-onnx, npm weights). It owns the tokens and stores `source` so stale audio is detected.
 - Live: a module worker imports the vendored kokoro-js and loads the model from huggingface.co (q8 on WASM, fp32 on WebGPU). The page asks for one line at a time, makes three lines ahead, plays with Web Audio, and estimates the highlight per line. English only.
-- Planned: 0.4 Family database, 0.5 make and save audio from the browser (no key).
+- Planned then: a Family database. Superseded: "make and save audio from the browser" (audio is now made by tools in the repo, 2026-12-31).
+
+## 0.8 Invented speakers (2026-12-25)
+- Design: `schematic.md` 6f. Measured in the page for one person: high 80 gives 277 Hz, low -80 gives 102 Hz, average 178 Hz; the same line takes 2.45 s quick and 3.35 s slow. Three widths, no errors.
+- Speech recogniser check (offline, 4 kinds of person, 4 each): about 57% word errors on invented voices against 45% on real Kokoro voices. The recogniser is poor, so this only says they are not nonsense.
+- Unverified: listening. Some person numbers may sound odd.
+
+## 0.7 Characters (2026-12-25)
+- Design: `schematic.md` 6f. Verified in headless Chromium: request text, a pasted answer, three bad answers refused, out-of-range values clamped, save, move by code, open in Lab, reading with line marker, WAV; three widths with no errors. Pip's moods measured at 236 to 261 Hz and 2.17 to 2.65 s for one line.
+- Unverified: listening; an answer from an outside AI (the test used a hand-written one). The VoxCPM2 script was removed in 0.8.
+
+## 0.6 Voice Lab (2026-12-25)
+- Asked for: rewrite around tweaking voices, new accents and sounds. Jimmy's answers are in `convo/convo v0.8.md`. Design: `schematic.md` 6e. File map: `CLAUDE.md`.
+- Verified (headless Chromium, real model weights and voices from npm): 390, 768 and 1180 px, no horizontal scroll, zero errors; accent edits reach the speech; borrowed melody; save, reload, delete, move by code, damaged codes; a saved voice reads its part in a story and pause holds; offline message; WAV; effect swap; all 39 story files open, one recording plays with highlight.
+- Measured on two voices: body size moves the voice's resonances by 0.6 octave each way with pitch unchanged, and pitch leaves them alone. One line took 12.5 s the first time (3 s of speech, slow cloud machine); a character change after that took 75 ms.
+- Unverified: **nobody has listened to any of it**; real iPad (speed, memory, Safari); WebGPU; the real huggingface.co and jsDelivr hosts (blocked here, served from npm copies with a rebuilt tokenizer file).
 
 ## 0.4 additions
 - Story groups (`group`), translations line by line with `notesFrom`, `paraNotes` for prose stories. Languages: en, zh, ja, fr, es now; the baker also knows it, pt, hi (espeak via kokoro-onnx) and ja (misaki[ja] + fugashi; particles, endings and closing quotes join the word before).
@@ -38,7 +73,3 @@ A story shelf for the kids on the iPad. Stories play in natural Kokoro voices, e
 - Chatterbox (CPU, private, `tools/clone_voice.py`, skill `.claude/skills/voice-clone/`): one clone of the owner's voice narrated *The Lion and the Mouse* (13 lines, about 95 s). Owner says it sounds like them, a little raspy. Audio lives in `private/`, not committed.
 - Unverified: no similarity score, no iPad check, no side-by-side with the Kokoro narration.
 - Zero-shot: more recordings do not add up to a training percentage (see `notes/progress_2026-12-01.md`).
-
-## Next steps
-1. Jimmy listens to the new narrations and answers `convo/convo v0.6.md`, `v0.5.md` and `v0.4.md`.
-2. Turn on GitHub Pages; give the fisherman a cast; 0.5 database.
