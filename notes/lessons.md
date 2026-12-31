@@ -37,3 +37,9 @@
 35. **A cloning voice acts if its clip acts.** Pocket copies the mood of the reference clip, so make one clip per mood. It does not copy the pace, and its pitch drifts from line to line.
 36. **Check the licence of the sample clip, not only the model.** Example clips that come with a voice model can carry other terms, some of them non-commercial. *(reusable)*
 37. **Blocked host? Look for the same files elsewhere first.** The models were on GitHub releases while huggingface.co was closed. *(reusable)*
+38. **Pocket swallows a short opening** such as "Hello." or "Well,". Quote marks around it fix that; quote marks at the end of a line make it run on.
+39. **Check the finished sound, not the raw take.** Correcting the pitch made some words unclear. *(reusable)*
+40. **`soundfile` writes MP3 itself.** Constant bitrate at compression 0.5 keeps line times exact; 0.7 shifted them by 46 ms.
+41. **Whisper tidies speech.** It drops almost every "um" and repeat. A made-up stumbling sentence placed in front of it brings most back, in English much better than in Chinese. *(reusable)*
+42. **Before marking a word wrong, ask the recogniser if the expected word fits nearly as well.** False marks on good words fell from about 16 to 21% to 5%. *(reusable)*
+43. **Once you have looked at a test set, make a new one** before quoting numbers. *(reusable)*
