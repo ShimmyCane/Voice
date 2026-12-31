@@ -95,6 +95,9 @@ button { font: inherit; color: var(--ink); cursor: pointer; }
 .mood { text-align: left; padding: 8px 12px; } .mood b, .mood small { display: block; } .mood small { color: var(--soft); font-size: 14px; line-height: 1.3; }
 .perf { display: grid; grid-template-columns: 50px minmax(0, 1fr) 150px; gap: 10px; align-items: center; padding: 8px; border-top: 2px dashed #e6dfcf; border-radius: 10px; scroll-margin-bottom: 120px; }
 .perf p { margin: 0; font-size: 20px; } .perf select { width: 100%; font-size: 16px; } .perf.now { background: #ffe066; }
+#pplMade { margin: 0 0 12px; } #pplMade code { display: block; overflow-wrap: anywhere; background: var(--vanilla); border: 2px solid var(--ink); border-radius: 10px; padding: 8px 10px; font-size: 15px; }
+.madeTag { display: inline-block; margin: 0 0 6px; padding: 4px 12px; border: 3px solid var(--ink); border-radius: 14px; background: #ffe066; font-weight: 700; } .madeTag.done { background: var(--mint); }
+#pplMade summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; text-decoration: underline; cursor: pointer; }
 @media (max-width: 640px) { .perf { grid-template-columns: 50px minmax(0, 1fr); } .perf select { grid-column: 2; } .nav a { font-size: 14px; padding: 0 2px; } }
 
 /* Shelf */

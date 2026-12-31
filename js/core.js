@@ -107,7 +107,7 @@
     });
     (Array.isArray(v.words) ? v.words : []).slice(0, 60).forEach(function (w) { if (Array.isArray(w) && str(w[0], 40) && str(w[1], 60)) words.push([str(w[0], 40), str(w[1], 60)]); });
     return { id: str(v.id, 40, ''), name: str(v.name, 30, ''), icon: str(v.icon, 5, '🙂'), base: PACK.test(v.base) ? v.base : 'af_heart', english: v.english === 'b' ? 'b' : 'a',
-      made: window.VoiceInvent.clean(v.made), melody: PACK.test(v.melody) ? v.melody : '', amount: num(v.amount, 0, 100, 80), speed: num(v.speed, 0.5, 1.6, 1), rules: rules, words: words, fx: window.VoiceFx.clean(v.fx) };
+      made: window.VoiceInvent.clean(v.made), clip: /^[a-z0-9_]{1,20}$/.test(v.clip) ? v.clip : '', melody: PACK.test(v.melody) ? v.melody : '', amount: num(v.amount, 0, 100, 80), speed: num(v.speed, 0.5, 1.6, 1), rules: rules, words: words, fx: window.VoiceFx.clean(v.fx) };
   };
   V.cleanEffect = function (e) {
     e = e || {};

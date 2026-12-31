@@ -151,7 +151,7 @@
     var pick = choices.filter(function (c) { return c.key === want; })[0] || choices[0];
     return pick ? pick.key : 'ipad';
   }
-  function trackData(key) { return key.indexOf('kokoro:') === 0 || key.indexOf('eleven:') === 0 ? AUDIO[cur.story.id][key] : null; }
+  function trackData(key) { return key.indexOf('kokoro:') === 0 || key.indexOf('eleven:') === 0 || key.indexOf('pocket:') === 0 ? AUDIO[cur.story.id][key] : null; }
 
   function openRead() {
     var st = cur.story, text = $('text');

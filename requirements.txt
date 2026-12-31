@@ -1,0 +1,9 @@
+# For making the audio (tools/make_audio.py). Playing the site needs none of this.
+# Python 3.12, 3.13 or 3.14. Works on the processor alone, about 130 MB installed. How to use it: tools/README.md
+sherpa-onnx==2.0.4
+sherpa-onnx-core==2.0.4
+numpy==2.5.5
+soundfile==0.14.0
+cffi==2.1.1
+pycparser==3.12
+pyworld-prebuilt==0.3.6.post1
